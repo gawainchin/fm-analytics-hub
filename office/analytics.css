@@ -1,0 +1,68 @@
+.analytics-desk {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--gap)}
+.an-controls {padding:13px 15px; font-size:13px; color:var(--muted)}
+.an-primary,.an-pair,.an-positions {display:flex; align-items:end; gap:10px; flex-wrap:wrap}
+.an-primary label,.an-pair label {display:grid; gap:5px; min-width:0; flex:1 1 205px; font-size:12px; font-weight:600}
+.an-primary label.an-clock {flex:0 1 90px}
+.an-primary label.an-team {flex:0 1 145px}
+.an-controls :is(select,input:not([type=checkbox])) {
+  display:block; min-width:0; width:100%; min-height:38px; color:var(--ink); background:#0e192e;
+  border:1px solid #435571; border-radius:4px; line-height:1.3;
+  font-family:inherit; font-size:14px; font-weight:500; padding:7px 9px; text-overflow:ellipsis;
+}
+.an-controls :is(input,select):disabled {color:var(--muted); opacity:.65}
+.an-controls :is(select,input:not([type=checkbox])):hover {border-color:#849fc8}
+.an-controls .act {min-height:38px}
+.an-controls .act .icon {width:15px; height:15px}
+.an-more {padding-top:10px}
+.an-more summary,.an-link {cursor:pointer; color:var(--blue); font-weight:600; width:fit-content; max-width:100%; padding:3px 0}
+.an-more summary:hover,.an-link:hover {color:white}
+.an-more details[open] summary {margin-bottom:7px}
+.an-more details[open] {padding-bottom:6px}
+.an-more p,.an-notes p {margin:7px 0; line-height:1.5}
+.an-options {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr)); gap:4px 16px; margin:7px 0 12px}
+.an-options label {display:flex; align-items:center; gap:9px; cursor:pointer; padding:7px 0; border-bottom:1px solid var(--line); color:var(--ink); overflow-wrap:anywhere}
+.an-options input {flex:none; width:16px; height:16px; margin:0; accent-color:var(--aqua)}
+.an-options small {margin-left:auto; font-size:12px; color:var(--muted)}
+.an-positions {gap:12px 24px; margin-bottom:8px}
+.an-pair {flex:0 1 280px; flex-wrap:nowrap}
+.an-pair label {flex:1 1 0}
+.an-pair button {padding:9px 4px}
+.an-player {padding-bottom:9px}
+.an-notes {margin:15px 0 4px; border-top:1px solid var(--line); padding-top:15px}
+.an-notes h2 {color:var(--ink); font-size:17px}
+.an-message {font-size:14px; color:var(--muted); padding:16px; background:var(--panel)}
+.an-message[role=alert],.an-more [role=alert] {color:#ffda91}
+.an-report {min-width:0}
+.an-heading {display:flex; gap:12px; align-items:center; padding:6px 3px 14px}
+.an-heading>div {min-width:0; overflow-wrap:anywhere}
+.an-heading h2 {font-size:20px; margin-bottom:3px}
+.an-heading>img,.an-heading>.icon {width:37px; height:37px}
+.an-heading span,.an-seq-summary {color:var(--muted); font-size:13px}
+.an-heading strong {margin-left:auto; color:#ffda91; text-align:right; font-size:13px; font-weight:620}
+.an-heading strong::first-letter {text-transform:uppercase}
+.an-heading .an-verified {color:var(--aqua)}
+.an-sequence {width:min(570px,94vw); font-size:14px}
+.an-sequence h2 {font-size:17px}
+.an-sequence button {min-width:35px; min-height:35px}
+.an-sequence :is(.an-seq-summary,.an-pages) {padding:12px 16px; background:#11203b}
+.an-sequence ol {list-style:none; padding:0; margin:0}
+.an-sequence li {display:grid; grid-template-columns:68px 1fr auto; align-items:baseline; gap:9px; padding:12px 16px; border-top:1px solid var(--line); overflow-wrap:anywhere}
+.an-sequence li[data-anchor] {background:#213862; box-shadow:inset 3px 0 var(--aqua)}
+.an-sequence time {font-size:15px; color:var(--aqua); font-weight:650}
+.an-sequence li :is(small,span) {display:block; margin-top:3px; font-weight:450; font-size:12px; color:#c0cde4}
+@media(max-width:760px){
+  .an-controls {padding:11px}
+  .an-primary {gap:8px}
+  .an-primary label {flex-basis:220px}
+  .an-primary label.an-team {flex:1 1 120px}
+  .an-primary .act {flex:1 1 auto; min-height:40px}
+  .an-controls :is(input,select,summary) {min-height:38px}
+  .an-controls summary {padding:9px 0}
+  .an-heading {gap:9px; flex-wrap:wrap; padding:4px 1px 11px}
+  .an-heading h2 {font-size:17px}
+  .an-heading>div {flex:1 1 190px}
+  .an-heading>img {width:30px; height:30px}
+  .an-heading strong {margin-left:39px; text-align:left}
+  .an-more {padding-top:6px}
+  .an-sequence li {grid-template-columns:57px 1fr auto; padding:10px; gap:6px}
+}

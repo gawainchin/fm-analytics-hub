@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72">
+  <title>Northbridge FC</title>
+  <path d="M4 4H60V39Q60 56 32 69Q4 56 4 39Z" fill="#092b55" stroke="#7decd1" stroke-width="4"/>
+  <path d="M11 32V25Q32 13 53 25V32M10 40H54M18 22V39M46 22V39" fill="none" stroke="#7decd1" stroke-width="4"/>
+  <path d="M19 54Q32 37 45 54" fill="none" stroke="white" stroke-width="4"/>
+  <path d="M32 7L37 12L32 17L27 12Z" fill="white"/>
+</svg>
