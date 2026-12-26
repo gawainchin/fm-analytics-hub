@@ -1,16 +1,16 @@
 # <img src="docs/mark.svg" alt="" width="36" height="36"> FM Analytics Hub
 
-Review a Football Manager match, compare the two halves and decide what to try next.
+Northbridge are 1–0 down at half-time. Nico Vale has had three shots. Do you take him off?
 
-[**Explore the match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Trace both goals](https://gawainchin.github.io/fm-analytics-hub/#goals) · [Watch the 30-second match review](https://gawainchin.github.io/fm-analytics-hub/#video)
+[**Explore the match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Trace both goals](https://gawainchin.github.io/fm-analytics-hub/#goals) · [Watch Vale’s second half (30s)](https://gawainchin.github.io/fm-analytics-hub/#video)
 
-**Fictional demo.** The public edition uses Northbridge FC. It cannot open your own Football Manager saves or replays. You can explore the report in your browser without installing anything.
+FM Analytics Hub puts the two halves of a Football Manager match side by side. **The browser demo uses a fictional club.** You can explore Northbridge’s match without installing anything. The demo can’t open your own saves or replays.
 
 [**Compare the four skins**](#choose-a-skin) · [Try Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) · [Open Football Annual](https://gawainchin.github.io/fm-analytics-hub/?skin=annual)
 
 ## Kingswell United 1–2 Northbridge FC
 
-Nico Vale received five fewer passes after half-time, yet he took twice as many shots and scored both goals. Where did he find the space?
+Vale stayed on and scored twice. He received five fewer passes after half-time but took twice as many shots. Where did he find the space?
 
 [![Nico Vale’s first and second halves. His share of recorded positions in the box rose from 5% to 31%.](docs/preview.png)](https://gawainchin.github.io/fm-analytics-hub/)
 
@@ -40,6 +40,8 @@ Use **Skin** in the Office header, in an open review or on the [match report](ht
 | [Football Annual](https://gawainchin.github.io/fm-analytics-hub/?skin=annual) | Print-style headlines, cream paper and an illustrated match story | [Office](docs/office-annual.png) |
 
 [![The four Northbridge Office skins](docs/skins.png)](docs/skins.png)
+
+See all four skins in the [match review](https://gawainchin.github.io/fm-analytics-hub/#video) and the [guided MCP chat](https://gawainchin.github.io/fm-analytics-hub/#mcp-video). Each film lasts 30 seconds.
 
 Switching keeps your current report and any unsaved review in place. Only the appearance is remembered in browser storage. The Office and GitHub Pages remember separate choices. If storage is disabled, you can still switch for the current page. The earlier offline archive retains its original appearance.
 
@@ -79,7 +81,9 @@ The app opens at [127.0.0.1:27218](http://127.0.0.1:27218/). Use Ctrl+C in the t
 
 **Analyst** — At 33:05, Kingswell intercepted Leon Venn’s pass. Jay Keene then found Florian Dray, who passed to Dane Voss at 33:09.
 
-Next, ask for **Nico Vale’s heatmaps**. Expand the tool names under a reply to inspect the requests. The [browser replay](https://gawainchin.github.io/fm-analytics-hub/chat.html) uses six recorded MCP answers. Your typing stays in the tab.
+Expand **MCP · catalog → query → evidence** under the reply to see which match event the analyst checked. The sequence ends with a pass. It doesn’t tell us whether Kingswell got a shot away.
+
+The video shows the local guided chat. The [browser replay](https://gawainchin.github.io/fm-analytics-hub/chat.html) uses six recorded MCP answers. Your typing stays in the tab.
 
 For **live MCP calls**, run these commands from the checkout with Python 3.11+ and Node.js 20+ for the PNG renderer.
 
