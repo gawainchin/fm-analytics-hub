@@ -1,4 +1,4 @@
-"""Read-only CLI for one bounded Project FM analytics operation."""
+"""Read-only CLI for one bounded FM Analytics Hub operation."""
 import argparse
 import base64
 import json

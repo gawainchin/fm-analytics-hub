@@ -1,4 +1,4 @@
-/* Exercise the public report locally or against a deployed /project-fm/ URL. */
+/* Exercise the public report locally or against a deployed /fm-analytics-hub/ URL. */
 const { chromium } = require('../office/node_modules/playwright')
 const assert = require('node:assert/strict')
 const path = require('node:path')
@@ -24,6 +24,11 @@ async function check(browser, url, width) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
   }
   await page.goto(url)
+  assert.match(await page.title(), /^FM Analytics Hub/)
+  assert.equal(await page.locator('.brand').textContent(), 'FM Analytics Hub')
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://gawainchin.github.io/fm-analytics-hub/')
+  assert.equal(await page.locator('.source').getAttribute('href'), 'https://github.com/gawainchin/fm-analytics-hub')
+  assert.match(await page.locator('#commands').textContent(), /gawainchin\/fm-analytics-hub\.git\ncd fm-analytics-hub/)
   await page.locator('.pitch canvas').first().waitFor()
   await page.evaluate(() => document.fonts.ready)
   await fits()

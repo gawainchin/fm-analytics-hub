@@ -243,7 +243,7 @@
   const notes = {
     office: byId("install-note").innerHTML,
     cli: "This uses only the Python standard library. Compare the completed and attempted passes in each half.",
-    mcp: 'This starts a read-only stdio server. It waits for an MCP client. See the <a href="https://github.com/gawainchin/project-fm/blob/main/MCP.md">client setup guide</a>. The npm step enables PNG charts.',
+    mcp: 'This starts a read-only stdio server. It waits for an MCP client. See the <a href="https://github.com/gawainchin/fm-analytics-hub/blob/main/MCP.md">client setup guide</a>. The npm step enables PNG charts.',
   };
   choose("[data-install]","install",value=>{
     commands.textContent=examples[value];

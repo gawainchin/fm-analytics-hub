@@ -62,7 +62,7 @@ export function ClubHeader({office,page,go,questions,notebook,fixture,read}:Acti
             <Icon id={label==='Analysis'&&!office.analytics?'Analysis':icon}/>{label==='Analysis'&&office.analytics?'Match history':label}{label==='Inbox'&&unread>0&&<span className="count" title={unread+' unread reports'}>{unread}</span>}</button>)}
       </div>)}
       <div className="railend"><button onClick={()=>{toggle(false);notebook()}}><Icon id="notes"/>Notebook</button>
-        <div className="wordmark">PROJECT FM</div>
+        <div className="wordmark">FM ANALYTICS HUB</div>
       </div>
     </nav>
     <div className="ribbon">

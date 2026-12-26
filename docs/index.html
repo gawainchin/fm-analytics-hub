@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b1322">
-  <meta name="description" content="Explore a fictional Football Manager comeback through player heatmaps, build-up passes and goal sequences. Run Project FM's local Office, CLI and read-only MCP tools.">
-  <title>Project FM · Match analysis for Football Manager</title>
-  <link rel="canonical" href="https://gawainchin.github.io/project-fm/">
-  <meta property="og:title" content="Project FM · What changed at half-time?">
+  <meta name="description" content="Explore a fictional Football Manager comeback through player heatmaps, build-up passes and goal sequences. Run FM Analytics Hub locally with a web app, CLI and read-only MCP tools.">
+  <title>FM Analytics Hub · Match analysis for Football Manager</title>
+  <link rel="canonical" href="https://gawainchin.github.io/fm-analytics-hub/">
+  <meta property="og:title" content="FM Analytics Hub · What changed at half-time?">
   <meta property="og:description" content="A local Football Manager analytics companion. Explore Northbridge's fictional comeback, pass by pass.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://gawainchin.github.io/project-fm/">
-  <meta property="og:image" content="https://gawainchin.github.io/project-fm/preview.png">
+  <meta property="og:url" content="https://gawainchin.github.io/fm-analytics-hub/">
+  <meta property="og:image" content="https://gawainchin.github.io/fm-analytics-hub/preview.png">
   <meta property="og:image:alt" content="Nico Vale’s two halves in Northbridge’s 2–1 win, plotted on a shared heatmap scale.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
@@ -24,11 +24,11 @@
   <a href="#match" class="skip">Skip to match report</a>
   <header class="mast">
     <nav class="wrap" aria-label="Main">
-      <a href="./" class="brand"><img src="mark.svg" alt="" width="34" height="34">Project FM</a>
-      <span class="version">3.2.3</span>
+      <a href="./" class="brand"><img src="mark.svg" alt="" width="34" height="34">FM Analytics Hub</a>
+      <span class="version">3.2.4</span>
       <a class="nav-text" href="#office">The Office</a>
       <a href="#setup">Run locally</a>
-      <a href="https://github.com/gawainchin/project-fm" class="source">GitHub
+      <a href="https://github.com/gawainchin/fm-analytics-hub" class="source">GitHub
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
       </a>
     </nav>
@@ -36,9 +36,9 @@
   <main>
     <section class="wrap lead" id="match" aria-labelledby="title">
       <div class="story">
-        <p class="context">Football Manager analytics</p>
+        <p class="context">Go beyond the Data Hub</p>
         <h1 id="title">What changed <br>at half-time?</h1>
-        <p class="intro">Northbridge went in a goal down. The manager asked for shorter passes and narrower wingers. Explore the comeback with Project FM.</p>
+        <p class="intro">Northbridge went in a goal down. The manager asked for shorter passes and narrower wingers. Follow the two moves that turned the match.</p>
         <div class="fixture">
           <p>Fictional match <span>·</span> Northern League <span>·</span> 24 Aug 2030</p>
           <div class="score" aria-label="Kingswell United 1, Northbridge FC 2, full time">
@@ -97,7 +97,7 @@
           <h2 id="office-title">Inside the Manager’s Office</h2>
           <p>Follow Northbridge through four matches and prepare for Harbourside. Start with a question in your inbox, review the passes behind it and save a check for the next match.</p>
           <p>Compare team form, player ratings, starting tactics and two dated squad readings. The Office stores your notebook separately from the analytics database.</p>
-          <a class="text-link" href="https://github.com/gawainchin/project-fm#the-managers-office">Read the walkthrough</a>
+          <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub#the-managers-office">Read the walkthrough</a>
         </div>
         <a class="office-preview" href="office.png" aria-label="Open the Manager’s Office screenshot at full size"><img loading="lazy" width="1366" height="900" src="office.png" alt="Northbridge FC’s Office with a club sidebar, match analysis inbox, schedule and player ratings."></a>
       </div>
@@ -105,20 +105,20 @@
 
     <section class="wrap setup" id="setup" aria-labelledby="setup-title">
       <div class="copy">
-        <h2 id="setup-title">Run Project FM</h2>
-        <p>Use the fictional career on your own computer. No game installation, save file, account or AI key is required.</p>
+        <h2 id="setup-title">Run FM Analytics Hub</h2>
+        <p>Analyse a fictional Football Manager career on your own computer. No game installation, save file, account or AI key is required.</p>
         <p>These commands use Git and Python 3.11+ in a macOS or Linux terminal. The Office also needs Node.js 20+ and npm.</p>
-        <a class="text-link" href="https://github.com/gawainchin/project-fm">Browse the source on GitHub</a>
+        <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub">Browse the source on GitHub</a>
       </div>
       <div class="install">
-        <div class="tabs" role="group" aria-label="Choose how to run Project FM">
+        <div class="tabs" role="group" aria-label="Choose how to run FM Analytics Hub">
           <button type="button" data-install="office" aria-pressed="true">Office</button>
           <button type="button" data-install="cli" aria-pressed="false">Command line</button>
           <button type="button" data-install="mcp" aria-pressed="false">MCP</button>
         </div>
         <div class="shell">
-          <pre><code id="commands">git clone https://github.com/gawainchin/project-fm.git
-cd project-fm
+          <pre><code id="commands">git clone https://github.com/gawainchin/fm-analytics-hub.git
+cd fm-analytics-hub
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-office.txt
 npm --prefix office ci
@@ -132,7 +132,7 @@ npm --prefix office run build
   </main>
   <footer>
     <div class="wrap">
-      <span>Project FM 3.2.3</span>
+      <span>FM Analytics Hub 3.2.4</span>
       <p>Independent fan project. Unaffiliated with Sports Interactive or SEGA. All demo teams, players and matches are fictional.</p>
       <a href="#match">Back to match</a>
     </div>

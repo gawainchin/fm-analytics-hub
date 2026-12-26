@@ -1,4 +1,4 @@
-# Project FM 3.2.3 · Developer guide
+# FM Analytics Hub 3.2.4 · Developer guide
 
 The public edition has one deterministic input, [`sample_career.build_book()`](sample_career.py). It builds a season, complete match timelines, team totals, player sheets, tracking, a scout summary and two dated squad observations. A digest of the generated inputs identifies the snapshot. There is no live game connection, save-file reader, cloud sync or hosted analytics endpoint in this edition.
 

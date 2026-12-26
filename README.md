@@ -1,18 +1,18 @@
-# Project FM
+# FM Analytics Hub
 
-**A local match-analysis companion for Football Manager.** Look at where the forwards played, follow a goal back through the build-up, and keep a tactical question for the next match.
+**Go beyond the Data Hub.** FM Analytics Hub is a local match-analysis companion for Football Manager. See where your forwards played, trace a goal back through the build-up and save a tactical question for the next match.
 
-[**Explore the interactive match report**](https://gawainchin.github.io/project-fm/) · [Download the offline report](https://github.com/gawainchin/project-fm/releases/download/v3.2.3/project-fm-3.2.3-offline-report.zip) · [Set up MCP](MCP.md)
+[**Explore the interactive match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Download the offline report](https://github.com/gawainchin/fm-analytics-hub/releases/download/v3.2.4/fm-analytics-hub-3.2.4-offline-report.zip) · [Set up MCP](MCP.md)
 
-[![Northbridge won 2–1 after going in a goal down. Compare Nico Vale’s first- and second-half heatmaps.](docs/preview.png)](https://gawainchin.github.io/project-fm/)
+[![Northbridge won 2–1 after going in a goal down. Compare Nico Vale’s first- and second-half heatmaps.](docs/preview.png)](https://gawainchin.github.io/fm-analytics-hub/)
 
-The **3.2.3 public edition** runs on a fictional Northbridge FC career. It includes the analytics engine, local web app, SQLite storage, PNG renderer and read-only tools. You can run it without a game installation or AI account. This edition cannot open your own `.fm` save or replay files.
+The **3.2.4 public edition** runs on a fictional Northbridge FC career. It includes the analytics engine, local web app, SQLite storage, PNG renderer and read-only tools. You can run it without a game installation or AI account. This edition cannot open your own `.fm` save or replay files.
 
 ## Try it
 
 | What you want to do | Where to start |
 | --- | --- |
-| Compare the two halves in your browser | [Open the interactive report](https://gawainchin.github.io/project-fm/). Try **Front three**, then step through **Goals**. |
+| Compare the two halves in your browser | [Open the interactive report](https://gawainchin.github.io/fm-analytics-hub/). Try **Front three**, then step through **Goals**. |
 | Run the analysis with Python alone | [Command-line demo](#command-line-demo) |
 | Review a match and save a plan | [The Manager’s Office](#the-managers-office) |
 | Ask questions from a local MCP client | [Setup and example requests](MCP.md) |
@@ -23,8 +23,8 @@ The **3.2.3 public edition** runs on a fictional Northbridge FC career. It inclu
 Use Git and Python 3.11 or later. The text reports use the standard library.
 
 ```sh
-git clone https://github.com/gawainchin/project-fm.git
-cd project-fm
+git clone https://github.com/gawainchin/fm-analytics-hub.git
+cd fm-analytics-hub
 python3 -m fm31.ask catalog
 python3 -m fm31.ask query '{"area":"exits","matches":[8104],"split":"HT"}'
 ```
@@ -67,4 +67,4 @@ The app opens at [127.0.0.1:27218](http://127.0.0.1:27218/). Use Ctrl+C in the t
 - The command line and MCP tools do not read notebook entries. The Office can include specific reviews when you select them. An external chat client may transmit its own conversation and tool results to its provider.
 - The [public page](docs/) contains a static fictional report. The offline ZIP contains that same page. Extract it and open `index.html` with the other files alongside it.
 
-Independent fan project. Project FM is unaffiliated with Sports Interactive or SEGA. The [Archivo font licence](docs/fonts/OFL.txt) applies to the bundled typeface. No general software licence has been granted for this release.
+Independent fan project. FM Analytics Hub is unaffiliated with Sports Interactive or SEGA. The [Archivo font licence](docs/fonts/OFL.txt) applies to the bundled typeface. No general software licence has been granted for this release.

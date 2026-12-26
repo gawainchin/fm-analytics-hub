@@ -11,7 +11,7 @@ const {chromium}=require('playwright')
 const root=path.resolve(__dirname,'..')
 const local=path.join(root,'.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python')
 const python=process.env.PYTHON||(fs.existsSync(local)?local:'python3')
-const temp=fs.mkdtempSync(path.join(os.tmpdir(),'project-fm-test-'))
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'fm-analytics-hub-test-'))
 const server=spawn(python,['-B','-c',
   'import sys,uvicorn; from office_server import create_app; uvicorn.run(create_app(sys.argv[1]),host="127.0.0.1",port=0,access_log=False)',
   temp],{cwd:root})
@@ -42,6 +42,8 @@ async function run(){
   page.on('response',res=>{if(res.status()>=400)errors.push(res.status()+' '+res.url())})
   await page.goto(origin)
   await button('Review the evidence').waitFor()
+  assert.match(await page.title(), /FM Analytics Hub/)
+  assert.equal(await page.locator('.wordmark').textContent(), 'FM ANALYTICS HUB')
   assert.match(await page.locator('.demo-strip').innerText(),/Fictional demo/i)
   assert.match(await page.locator('.reader').innerText(),/16\s*\/\s*26/)
   assert.equal(await page.locator('.thread').count(),3)

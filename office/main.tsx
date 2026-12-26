@@ -43,7 +43,7 @@ function App(){
     }catch{setFailed(true)}
   }
   useEffect(()=>{void load()},[])
-  if(!initial)return <main className="wrap intro"><h1>Project FM · Northbridge FC</h1>
+  if(!initial)return <main className="wrap intro"><h1>FM Analytics Hub · Northbridge FC</h1>
     {failed?<><p role="alert">Couldn’t open the demo. Check that the local server is running.</p>
       <button className="act" onClick={()=>void load()}>Try again</button></>:<p role="status">Opening the demo…</p>}</main>
   return <Desk initial={initial}/>

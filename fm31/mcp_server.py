@@ -6,7 +6,7 @@ from .service import compact,current
 
 load=current
 
-server=FastMCP("Project FM 3.2.3")
+server=FastMCP("FM Analytics Hub 3.2.4")
 readonly=ToolAnnotations(readOnlyHint=True,destructiveHint=False,openWorldHint=False)
 
 

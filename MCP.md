@@ -1,4 +1,4 @@
-# Ask Project FM from a local client
+# Ask FM Analytics Hub from a local client
 
 The server uses the Model Context Protocol over standard input and output (stdio). It starts with the same fictional Northbridge career as the [Office](README.md#the-managers-office). A language model is optional. Python computes the answers, including the denominators.
 
@@ -19,9 +19,9 @@ Register a local stdio server in your client. Use the actual absolute paths on y
 ```json
 {
   "mcpServers": {
-    "project-fm": {
-      "command": "/absolute/path/to/project-fm/.venv/bin/python",
-      "args": ["-B", "/absolute/path/to/project-fm/run_mcp.py"]
+    "fm-analytics-hub": {
+      "command": "/absolute/path/to/fm-analytics-hub/.venv/bin/python",
+      "args": ["-B", "/absolute/path/to/fm-analytics-hub/run_mcp.py"]
     }
   }
 }

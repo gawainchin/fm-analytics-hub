@@ -1,1 +1,1 @@
-"""Project FM analytics. Only the Office maintains the local demo index."""
+"""FM Analytics Hub. Only the Office maintains the local demo index."""
