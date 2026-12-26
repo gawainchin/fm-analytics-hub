@@ -2,13 +2,36 @@
 
 **Go beyond the Data Hub.** FM Analytics Hub is a local match-analysis companion for Football Manager. See where your forwards played, trace a goal back through the build-up and save a tactical question for the next match.
 
-[**Explore the interactive match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Download the offline report](https://github.com/gawainchin/fm-analytics-hub/releases/download/v3.2.4/fm-analytics-hub-3.2.4-offline-report.zip) · [Set up MCP](MCP.md)
+[**Try the chat replay**](https://gawainchin.github.io/fm-analytics-hub/chat.html) · [**Watch the 30-second MCP demo**](https://gawainchin.github.io/fm-analytics-hub/#mcp-video) · [Run live chat locally](#chat-with-the-analyst) · [Connect an MCP client](MCP.md)
 
-[**▶ Watch the 30-second introduction**](https://gawainchin.github.io/fm-analytics-hub/#video) · [Open the MP4 (4.9 MB)](https://gawainchin.github.io/fm-analytics-hub/FM-Analytics-Hub-Intro.mp4)
+[![Watch the local MCP client compare Northbridge’s build-up before and after half-time.](docs/FM-Analytics-Hub-MCP.jpg)](https://gawainchin.github.io/fm-analytics-hub/#mcp-video)
 
-[![Watch the FM Analytics Hub introduction. Follow Northbridge’s 2–1 comeback through pass maps, player heatmaps and the winning goal.](docs/FM-Analytics-Hub-Cover.jpg)](https://gawainchin.github.io/fm-analytics-hub/#video)
+[Interactive match report](https://gawainchin.github.io/fm-analytics-hub/) · [Original introduction](https://gawainchin.github.io/fm-analytics-hub/#video) · [Offline match report](https://github.com/gawainchin/fm-analytics-hub/releases/download/v3.2.4/fm-analytics-hub-3.2.4-offline-report.zip)
 
 The **3.2.4 public edition** runs on a fictional Northbridge FC career. It includes the analytics engine, local web app, SQLite storage, PNG renderer and read-only tools. You can run it without a game installation or AI account. This edition cannot open your own `.fm` save or replay files.
+
+## Chat with the analyst
+
+**You** — Did we play out better after half-time?
+
+**Analyst** — Northbridge completed 16 of 26 passes out of defence before half-time and 23 of 26 after it.
+
+**You** — Show me a failed pass from that match.
+
+**Analyst** — At 33:05, Kingswell intercepted Leon Venn’s pass. Jay Keene then found Florian Dray, who passed to Dane Voss at 33:09.
+
+Next, ask for **Nico Vale’s heatmaps**. Expand the tool names under a reply to inspect the requests. The [browser replay](https://gawainchin.github.io/fm-analytics-hub/chat.html) uses six recorded MCP answers. Your typing stays in the tab.
+
+For **live MCP calls**, run these commands from the checkout with Python 3.11+ and Node.js 20+ for the PNG renderer.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-mcp.txt
+npm --prefix office ci
+.venv/bin/python -B chat_demo.py
+```
+
+Open [the local chat](http://127.0.0.1:27219/). The **Live MCP** indicator means the client has connected to the local stdio server. This guided demo recognises six question types, including follow-ups. It uses Python calculations and templates without an AI key. For broader questions, [connect your own MCP client](MCP.md). Stop the local demo with Ctrl+C.
 
 ## Try it
 

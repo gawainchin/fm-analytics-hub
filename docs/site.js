@@ -238,12 +238,12 @@
   const examples = {
     office: commands.textContent,
     cli: clone+'python3 -m fm31.ask catalog\npython3 -m fm31.ask query \'{"area":"exits","matches":[8104],"split":"HT"}\'',
-    mcp: clone+"python3 -m venv .venv\n.venv/bin/python -m pip install -r requirements-mcp.txt\nnpm --prefix office ci\n.venv/bin/python -m fm31.mcp_server",
+    mcp: clone+"python3 -m venv .venv\n.venv/bin/python -m pip install -r requirements-mcp.txt\nnpm --prefix office ci\n.venv/bin/python -B chat_demo.py",
   };
   const notes = {
     office: byId("install-note").innerHTML,
     cli: "This uses only the Python standard library. Compare the completed and attempted passes in each half.",
-    mcp: 'This starts a read-only stdio server. It waits for an MCP client. See the <a href="https://github.com/gawainchin/fm-analytics-hub/blob/main/MCP.md">client setup guide</a>. The npm step enables PNG charts.',
+    mcp: 'Open <a href="http://127.0.0.1:27219/">the live local chat</a> after starting the server. To use another client, see the <a href="https://github.com/gawainchin/fm-analytics-hub/blob/main/MCP.md">client setup guide</a>. The npm step enables PNG charts.',
   };
   choose("[data-install]","install",value=>{
     commands.textContent=examples[value];

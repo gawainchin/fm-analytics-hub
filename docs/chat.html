@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1322">
+  <title>Ask the analyst · FM Analytics Hub</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="chat.css">
+  <script src="chat-replay.js" defer></script>
+  <script src="chat.js" defer></script>
+</head>
+<body>
+  <header class="mast"><nav class="wrap" aria-label="Main">
+    <a class="brand" href="https://gawainchin.github.io/fm-analytics-hub/"><img width="34" height="34" alt="" src="mark.svg">FM Analytics Hub</a>
+    <a class="source" href="https://github.com/gawainchin/fm-analytics-hub/blob/main/MCP.md">MCP setup</a>
+  </nav></header>
+  <main class="wrap analyst">
+    <aside>
+      <p class="context">Northbridge FC · Fictional demo</p>
+      <h1>Ask the analyst</h1>
+      <p class="explain" id="explain">Try six questions with recorded MCP results. Your typing stays in this tab. Run the local client for live tool calls.</p>
+      <div class="fixture-card">
+        <div><img src="kingswell.svg" width="30" height="34" alt="">Kingswell United <b>1</b></div>
+        <div><img src="northbridge.svg" width="30" height="34" alt="">Northbridge FC <b>2</b></div>
+        <p>24 Aug 2030 · Full time</p>
+      </div>
+      <details class="scope"><summary>What can I ask?</summary>
+        <p>This guided chat recognises questions about playing out of defence, failed passes, quick threats, Vale’s heatmaps, his season and team form. Choose a suggestion or type a question. No language model is involved.</p>
+        <div id="all-topics" role="group" aria-label="All questions"></div>
+        <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub/blob/main/MCP.md">Connect your own chat client</a>
+      </details>
+    </aside>
+    <section class="conversation" aria-label="Analyst chat">
+      <header><h2>Match analyst</h2><span id="mode">MCP replay</span><button type="button" id="reset">Clear chat</button></header>
+      <div id="log" role="log" aria-label="Conversation" tabindex="0" aria-live="polite"></div>
+      <div class="compose">
+        <div id="suggest" role="group" aria-label="Suggested questions"></div>
+        <form><label class="sr-only" for="question">Ask about Northbridge</label>
+          <input id="question" type="text" placeholder="Ask about Northbridge…" maxlength="200" autocomplete="off" required>
+          <button type="submit" aria-label="Send question"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></button>
+        </form>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to try the guided chat.</noscript>
+  </main>
+</body>
+</html>

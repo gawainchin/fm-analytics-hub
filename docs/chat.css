@@ -1,0 +1,65 @@
+.analyst { display: grid; grid-template-columns: minmax(280px,.76fr) minmax(0,1.4fr); align-items: start; gap: clamp(36px,6vw,96px); padding-block: clamp(32px,6vh,76px) }
+.analyst aside { padding-top: 14px }
+.analyst h1 { font-size: clamp(40px,4vw,62px); margin-block: 22px }
+.explain, .scope p { color: var(--copy); line-height: 1.55; font-size: 17px }
+.fixture-card { margin: 32px 0 20px; padding: 23px 0; border-block: 1px solid var(--line) }
+.fixture-card div { display:flex; align-items:center; gap: 14px; font-size: 18px; font-weight: 640 }
+.fixture-card div + div { margin-top: 13px }
+.fixture-card b { margin-left: auto; font-size: 24px }
+.fixture-card p { margin: 17px 0 0 44px; color: var(--quiet); font-size: 14px }
+.scope p { margin-top: 6px; font-size: 15px }
+.conversation { display:flex; flex-direction:column; background:#0d1829; border:1px solid #354963; border-radius:14px; height:clamp(570px,75vh,810px); min-width:0; overflow:hidden }
+.conversation header { display:flex; align-items:center; padding: 13px 24px; background:var(--soft); border-bottom:1px solid var(--line); gap: 14px }
+.conversation h2 { font-size: 20px; font-weight: 740; letter-spacing: -.02em }
+#mode { font-size: 14px; color: var(--warm); font-weight: 570 }
+#mode.live { color: var(--teal) }
+#mode::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:currentColor; margin-right:7px; vertical-align:2px }
+#reset { margin-left:auto; color:var(--copy); font-size:14px }
+#reset:hover { color:var(--front); text-decoration:underline }
+#log { flex:1; padding:24px; overflow:auto; scroll-padding-block: 14px; overscroll-behavior: contain; overflow-wrap:anywhere }
+#log:focus-visible { outline-offset:-3px }
+.turn + .turn { margin-top:26px }
+.ask { background:#193b48; color:#dcfff7; width:fit-content; max-width:92%; margin:0 0 19px auto; padding:11px 17px; border-radius:16px 16px 3px 16px; font-size:18px; font-weight:550 }
+.response { font-size:19px; line-height:1.42; letter-spacing:-.01em; max-width:54ch }
+.speaker { display:flex; align-items:center; gap:9px; margin:0 0 9px; font-size:15px; color:var(--teal); font-weight:680 }
+.note { color:var(--copy); font-size:15px; margin-top:9px; white-space:pre-line }
+.trace { margin-top:9px; font-size:14px }
+.trace summary { color:var(--teal); font-weight:550 }
+.trace pre { padding:14px; font-size:13px; margin-top:9px; background:#071220; border:1px solid var(--line); border-radius:6px }
+.chart { display:block; width:min(100%,345px); margin-top:14px }
+.chart img { display:block; width:100%; height:auto; border:1px solid #3e5966; border-radius:6px }
+.compose { padding:15px 22px 20px; border-top:1px solid var(--line) }
+:is(#suggest,#all-topics) { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:13px }
+:is(#suggest,#all-topics) button { min-height:36px; font-size:14px; font-weight:570; text-align:left; padding:7px 12px; color:var(--copy); border-radius:18px; border:1px solid #415570 }
+:is(#suggest,#all-topics) button:hover { border-color:var(--teal); color:var(--teal) }
+.compose form { display:flex; background:#08111e; border:1px solid #415570; border-radius:9px; padding:6px; gap:4px }
+.compose form:focus-within { border-color:var(--teal) }
+.compose input { min-width:0; flex:1; background:none; padding:0 10px; font-size:16px; border:none; outline:none }
+.compose input::placeholder { color:var(--quiet) }
+.compose form button { background:var(--teal); border-radius:6px; color:#09252b; width:44px; display:grid; place-items:center }
+.conversation button:disabled { opacity:.55; cursor:wait }
+@media(max-width:830px){
+  .analyst { grid-template-columns:minmax(0,1fr); gap:20px; padding:22px 0 32px }
+  .analyst aside { padding:0 }
+  .analyst h1 { margin:12px 0; font-size:36px }
+  .explain,.scope,.context { font-size:14px }
+  .scope { margin-top:6px }
+  .fixture-card { display:none }
+  .conversation { height:clamp(520px,73svh,690px) }
+  .conversation header { padding:8px 13px; gap:10px }
+  .conversation h2 { font-size:16px }
+  #mode,#reset { font-size:12px }
+  #log { padding:17px 14px; overscroll-behavior:auto }
+  .ask,.response { font-size:16px }
+  .note { font-size:14px }
+  .compose { padding:12px }
+  :is(#suggest,#all-topics) button { font-size:13px; padding:6px 10px }
+}
+@media(max-width:370px){
+  .conversation header { gap:7px; padding-inline:10px }
+  .conversation h2 { font-size:14px }
+  #mode::before { display:none }
+  :is(#suggest,#all-topics) { gap:5px }
+}
+
+#all-topics { margin-top:14px }

@@ -261,3 +261,11 @@ footer span, footer a { color: var(--front); white-space: nowrap; font-weight: 6
   #pairs { font-size: 13px }
   #pairs caption { font-size: 15px }
 }
+
+.story-links { display:flex; flex-wrap:wrap; column-gap:22px; margin-top:10px }
+.story-links .watch { margin:0; font-size:15px }
+@media(max-width:430px) {
+  .story-links { column-gap:14px }
+  .story-links .watch { font-size:14px; gap:5px }
+  .story-links .watch svg { width:18px }
+}

@@ -87,3 +87,9 @@ The [sample tests](test_sample_career.py) reconcile both teams’ player sheets,
 The `docs/` folder is the complete static site. It can be served at a project subpath or opened offline. Keep real saves, replays, credentials, notebook exports, generated reports from other careers, and third-party game assets outside the repository and issue attachments. Reproduce bugs with the included fictional career.
 
 The site self-hosts [Archivo](https://github.com/Omnibus-Type/Archivo) under its [included SIL Open Font License](docs/fonts/OFL.txt). The club badges are original fictional marks. Third-party packages are installed through the Python requirements files and [npm lockfile](office/package-lock.json).
+
+## Verify the guided MCP chat
+
+After installing the test dependencies and Office npm packages, run `.venv/bin/python -B -m unittest -v test_chat` and `.venv/bin/python -B chat_demo.py --check`. The first exercises the loopback boundary and all six answers. The second compares the recorded replies and the exact PNG with the stdio server. Use `--record` to regenerate the fictional replies after reviewing data changes. The visual check expects the same renderer and fonts as the published PNG.
+
+Run `node scripts/check_chat.cjs` to exercise the public replay with Chromium. The local client sends only an allowed topic to its loopback endpoint. The server selects fixed read-only requests. Neither mode forwards the text input, stores conversations or exposes a generic MCP proxy.

@@ -2,6 +2,21 @@
 
 The server uses the Model Context Protocol over standard input and output (stdio). It starts with the same fictional Northbridge career as the [Office](README.md#the-managers-office). A language model is optional. Python computes the answers, including the denominators.
 
+## Try a conversation
+
+[Ask a question in the browser replay](https://gawainchin.github.io/fm-analytics-hub/chat.html) or [watch the live client](https://gawainchin.github.io/fm-analytics-hub/#mcp-video). To make live requests, follow the [local chat setup](README.md#chat-with-the-analyst). The launcher starts both the browser service and a stdio client connected to `run_mcp.py`. The browser service listens only on 127.0.0.1.
+
+| Ask | What to check |
+| --- | --- |
+| Did we play out better after half-time? | `catalog` identifies Kingswell. `query` compares 16/26 with 23/26. |
+| Show me one. | `evidence` follows the complete reference for the interception at 33:05. |
+| How often did those losses lead to danger? | Six of ten before the break and one of three after. |
+| Show Nico Vale’s heatmaps. | `evidence` verifies Vale in the match roster. `visual` returns a downloadable PNG. |
+| How has he done this season? | `query` looks up Vale’s season records independently of his match ID. |
+| Team form | Two wins, one draw and one loss in four competitive fixtures. |
+
+Expand a reply’s tool names to inspect its catalog pin and ordered calls. The same pin accompanies each subsequent call in that turn. Each new question starts with a fresh catalog. The six supported questions use local rules, with no model or chat history sent to MCP. Clear chat resets the conversation. The public replay reads static results in the tab and never connects to a local server.
+
 ## Set up the server
 
 Run these commands from the repository root. If you already installed the Office, reuse its virtual environment and skip the first and third lines.

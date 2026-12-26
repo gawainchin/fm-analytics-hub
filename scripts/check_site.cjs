@@ -32,7 +32,15 @@ async function check(browser, url, width) {
   await page.locator('.pitch canvas').first().waitFor()
   await page.evaluate(() => document.fonts.ready)
   await fits()
-  await page.locator('.watch').click()
+  await page.locator('.watch[href="#mcp-video"]').click()
+  assert.equal(new URL(page.url()).hash, '#mcp-video')
+  assert.ok(await page.locator('#mcp-video video').evaluate(el =>
+    el.controls && !el.autoplay && el.preload === 'none' && el.playsInline &&
+    el.src === document.querySelector('#mcp-video a[download]').href))
+  await page.locator('#mcp-video summary').press('Enter')
+  assert.ok(await page.locator('#mcp-video details p').isVisible())
+  await page.locator('#mcp-video summary').press('Enter')
+  await page.evaluate(() => location.hash = 'video')
   assert.equal(new URL(page.url()).hash, '#video')
   const video = page.locator('#video video')
   assert.ok(await video.evaluate(async el => {
@@ -90,7 +98,7 @@ async function check(browser, url, width) {
   await click('Command line')
   assert.match(await page.locator('#commands').innerText(),/fm31\.ask query/)
   await click('MCP')
-  assert.match(await page.locator('#commands').innerText(),/fm31\.mcp_server/)
+  assert.match(await page.locator('#commands').innerText(),/chat_demo\.py/)
   await click('Office')
   assert.match(await page.locator('#commands').innerText(),/office_server\.py/)
   // Do not touch the developer's system clipboard. Also cover a denied clipboard.
