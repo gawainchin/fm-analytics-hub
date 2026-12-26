@@ -32,7 +32,20 @@ async function check(browser, url, width) {
   await page.locator('.pitch canvas').first().waitFor()
   await page.evaluate(() => document.fonts.ready)
   await fits()
-  await page.locator('.watch[href="#mcp-video"]').click()
+  assert.match(await page.locator('.demo-note').innerText(), /own saves or replays/)
+  assert.match(await page.locator('.intro').innerText(), /shots doubled from three to six/)
+  assert.ok(await page.locator('figcaption strong').first().evaluate(el =>
+    el.getBoundingClientRect().bottom <= innerHeight))
+  await page.getByRole('link', {name:'Trace both goals'}).click()
+  await page.locator('#goals[aria-pressed=true]').waitFor()
+  assert.match(await page.locator('#plots').innerText(), /78:23/)
+  await page.getByRole('link', {name:'Compare heatmaps'}).click()
+  await page.locator('#heatmaps[aria-pressed=true]').waitFor()
+  await page.locator('.watch[href="#video"]').click()
+  assert.equal(new URL(page.url()).hash, '#video')
+  assert.ok(await page.locator('#video').evaluate(el =>
+    !!(el.compareDocumentPosition(document.querySelector('#mcp-video')) & Node.DOCUMENT_POSITION_FOLLOWING)))
+  await page.evaluate(() => location.hash = 'mcp-video')
   assert.equal(new URL(page.url()).hash, '#mcp-video')
   assert.ok(await page.locator('#mcp-video video').evaluate(el =>
     el.controls && !el.autoplay && el.preload === 'none' && el.playsInline &&
@@ -114,6 +127,13 @@ async function check(browser, url, width) {
   assert.equal(copied, await page.locator('#commands').textContent())
   assert.equal(await page.evaluate(() => Array.from(document.links).every(a => !a.hash || a.origin!==location.origin || document.querySelector(a.hash))), true)
   await fits()
+  for (const id of ['goals','build-up','front-three','heatmaps']) {
+    await page.goto(url.split('#')[0] + '#' + id)
+    await page.reload()
+    await page.locator('#' + id + '[aria-pressed=true]').waitFor()
+    await page.locator('#plots figure').first().waitFor()
+    await fits()
+  }
   assert.deepEqual(errors, [])
   await page.close()
   console.log('Report passed at '+width+'px')

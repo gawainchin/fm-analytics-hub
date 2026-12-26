@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b1322">
-  <meta name="description" content="Explore a fictional Football Manager comeback through player heatmaps, build-up passes and goal sequences. Run FM Analytics Hub locally with a web app, CLI and read-only MCP tools.">
+  <meta name="description" content="Follow Northbridge’s 2–1 comeback in a fictional Football Manager match. Compare player heatmaps, build-up play and the four passes before each goal.">
   <title>FM Analytics Hub · Match analysis for Football Manager</title>
   <link rel="canonical" href="https://gawainchin.github.io/fm-analytics-hub/">
   <meta property="og:title" content="FM Analytics Hub · What changed at half-time?">
-  <meta property="og:description" content="A local Football Manager analytics companion. Explore Northbridge's fictional comeback, pass by pass.">
+  <meta property="og:description" content="Nico Vale received five fewer passes after the break but doubled his shots. Explore both goals in this fictional Football Manager match.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gawainchin.github.io/fm-analytics-hub/">
   <meta property="og:image" content="https://gawainchin.github.io/fm-analytics-hub/preview.png">
@@ -27,7 +27,7 @@
       <a href="./" class="brand"><img src="mark.svg" alt="" width="34" height="34">FM Analytics Hub</a>
       <span class="version">3.2.4</span>
       <a class="nav-text" href="#office">The Office</a>
-      <a href="#setup">Run locally</a>
+      <a href="#setup">Run demo</a>
       <a href="https://github.com/gawainchin/fm-analytics-hub" class="source">GitHub
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
       </a>
@@ -36,18 +36,19 @@
   <main>
     <section class="wrap lead" id="match" aria-labelledby="title">
       <div class="story">
-        <p class="context">Go beyond the Data Hub</p>
+        <p class="context">Football Manager · Match report</p>
         <h1 id="title">What changed <br>at half-time?</h1>
-        <p class="intro">Northbridge went in a goal down. The manager asked for shorter passes and narrower wingers. Follow the two moves that turned the match.</p>
+        <p class="intro">Nico Vale received five fewer passes after the break, yet his shots doubled from three to six. He scored both Northbridge goals.</p>
         <div class="story-links">
-        <a class="watch" href="chat.html">Try the chat replay</a>
-        <a class="watch" href="#mcp-video">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.6"/><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg>
-          Watch MCP in 30s
-        </a>
+          <a class="cta" id="go-to-play" href="#goals">Trace both goals</a>
+          <a class="watch" href="#video">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.6"/><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg>
+            Watch the review
+          </a>
         </div>
+        <p class="demo-note">Fictional demo only. You can’t load your own saves or replays.</p>
         <div class="fixture">
-          <p>Fictional match <span>·</span> Northern League <span>·</span> 24 Aug 2030</p>
+          <p>Northern League <span>·</span> 24 Aug 2030 <span>·</span> Full time</p>
           <div class="score" aria-label="Kingswell United 1, Northbridge FC 2, full time">
             <div><img width="28" height="32" src="kingswell.svg" alt=""><span>Kingswell<br>United</span></div>
             <strong>1 <span>–</span> 2</strong>
@@ -58,10 +59,10 @@
 
       <div class="board" aria-label="Interactive analysis" role="region">
         <div class="tabs" role="group" aria-label="Match analysis">
-          <button type="button" data-mode="movement" aria-pressed="true">Heatmaps</button>
-          <button type="button" data-mode="trio" aria-pressed="false">Front three</button>
-          <button type="button" data-mode="exits" aria-pressed="false">Build-up</button>
-          <button type="button" data-mode="goals" aria-pressed="false">Goals</button>
+          <button type="button" id="heatmaps" data-mode="movement" aria-pressed="true">Heatmaps</button>
+          <button type="button" id="front-three" data-mode="trio" aria-pressed="false">Front three</button>
+          <button type="button" id="build-up" data-mode="exits" aria-pressed="false">Build-up</button>
+          <button type="button" id="goals" data-mode="goals" aria-pressed="false">Goals</button>
         </div>
         <div class="board-tools">
           <div id="tool">
@@ -89,36 +90,18 @@
 
       <div class="reading">
         <h2 id="finding">More time in the box</h2>
-        <p id="verdict">Nico Vale appeared in the box in 21 of 450 samples before the break and 138 of 450 after it. He scored twice despite receiving five fewer passes.</p>
+        <p id="verdict">Vale was inside the box for 21 of 450 recorded positions in the first half and 138 of 450 in the second. Compare the cluster around the centre circle with the one near the penalty spot.</p>
         <details id="method">
           <summary>How to read this report</summary>
           <p id="method-copy">Each half contains 450 fictional positions, sampled every six seconds including stoppages. Both pitches use one density scale. The comparison alone cannot establish cause.</p>
         </details>
-        <a class="cta" href="#setup">Run the demo locally <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+        <a class="text-link" href="#office">What would you keep for the next match?</a>
       </div>
-    </section>
-
-    <section class="wrap setup film" id="mcp-video" aria-labelledby="mcp-title">
-      <div class="copy">
-        <h2 id="mcp-title">Ask the analyst with MCP</h2>
-        <p id="mcp-caption">Watch the local client check a pass and draw Vale’s heatmaps. Try the same questions here with six recorded replies, or run the live chat locally.</p>
-        <a class="text-link" href="chat.html">Try the chat replay</a> · <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub#chat-with-the-analyst">Run live chat</a>
-        <details>
-          <summary>Read the MCP video summary</summary>
-          <p>The manager asks whether Northbridge played out better after half-time. The analyst checks the match catalog and compares 16 of 26 successful exits with 23 of 26. A follow-up traces an interception at 33:05 and two Kingswell passes. The final request draws Nico Vale’s heatmaps. His share of recorded positions in the box rose from 5% to 31%.</p>
-        </details>
-        <a class="text-link" href="FM-Analytics-Hub-MCP.mp4" download>Download MP4 (3.8 MB)</a>
-      </div>
-      <video controls playsinline preload="none" width="1920" height="1080"
-        aria-labelledby="mcp-title" aria-describedby="mcp-caption"
-        poster="FM-Analytics-Hub-MCP.jpg" src="FM-Analytics-Hub-MCP.mp4">
-        <a href="FM-Analytics-Hub-MCP.mp4">Open the MCP video</a>
-      </video>
     </section>
 
     <section class="wrap setup film" id="video" aria-labelledby="video-title">
       <div class="copy">
-        <h2 id="video-title">FM Analytics Hub in 30 seconds</h2>
+        <h2 id="video-title">The comeback in 30 seconds</h2>
         <p id="video-caption">Follow Northbridge’s comeback from the manager’s inbox to the four passes that set up Nico Vale’s winner.</p>
         <a class="text-link" href="FM-Analytics-Hub-Intro.mp4" download>Download the video (MP4, 4.9 MB)</a>
         <details>
@@ -137,19 +120,37 @@
     <section class="office-section" id="office" aria-labelledby="office-title">
       <div class="wrap office-grid">
         <div class="copy">
-          <h2 id="office-title">Inside the Manager’s Office</h2>
-          <p>Follow Northbridge through four matches and prepare for Harbourside. Start with a question in your inbox, review the passes behind it and save a check for the next match.</p>
-          <p>Compare team form, player ratings, starting tactics and two dated squad readings. The Office stores your notebook separately from the analytics database.</p>
-          <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub#the-managers-office">Read the walkthrough</a>
+          <h2 id="office-title">Would you keep the wingers narrow?</h2>
+          <p>At half-time, the manager asked for shorter passes and narrower wingers. Quinn set up both goals. Which change would you keep against Harbourside?</p>
+          <p>In the Manager’s Office, check the last four results, review your inbox and save one thing to watch in the next fixture. Your notes stay on your computer.</p>
+          <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub#the-managers-office">Open the Office walkthrough</a>
         </div>
         <a class="office-preview" href="office.png" aria-label="Open the Manager’s Office screenshot at full size"><img loading="lazy" width="1366" height="900" src="office.png" alt="Northbridge FC’s Office with a club sidebar, match analysis inbox, schedule and player ratings."></a>
       </div>
     </section>
 
+    <section class="wrap setup film" id="mcp-video" aria-labelledby="mcp-title">
+      <div class="copy">
+        <h2 id="mcp-title">Ask about a lost pass</h2>
+        <p id="mcp-caption">Kingswell intercepted Leon Venn’s pass at 33:05. What happened next? Try six recorded answers in your browser or run the guided chat locally with MCP.</p>
+        <a class="text-link" href="chat.html">Try the chat replay</a> · <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub#chat-with-the-analyst">Run live chat</a>
+        <details>
+          <summary>Read the MCP video summary</summary>
+          <p>The manager asks whether Northbridge played out better after half-time. The analyst checks the match catalog and compares 16 of 26 successful exits with 23 of 26. A follow-up traces an interception at 33:05 and two Kingswell passes. The final request draws Nico Vale’s heatmaps. His share of recorded positions in the box rose from 5% to 31%.</p>
+        </details>
+        <a class="text-link" href="FM-Analytics-Hub-MCP.mp4" download>Download MP4 (3.8 MB)</a>
+      </div>
+      <video controls playsinline preload="none" width="1920" height="1080"
+        aria-labelledby="mcp-title" aria-describedby="mcp-caption"
+        poster="FM-Analytics-Hub-MCP.jpg" src="FM-Analytics-Hub-MCP.mp4">
+        <a href="FM-Analytics-Hub-MCP.mp4">Open the MCP video</a>
+      </video>
+    </section>
+
     <section class="wrap setup" id="setup" aria-labelledby="setup-title">
       <div class="copy">
-        <h2 id="setup-title">Run FM Analytics Hub</h2>
-        <p>Analyse a fictional Football Manager career on your own computer. No game installation, save file, account or AI key is required.</p>
+        <h2 id="setup-title">Run the Northbridge demo</h2>
+        <p>This public edition includes a fictional four-match career. It cannot open your own .fm saves or replays. You don’t need Football Manager installed.</p>
         <p>These commands use Git and Python 3.11+ in a macOS or Linux terminal. The Office also needs Node.js 20+ and npm.</p>
         <a class="text-link" href="https://github.com/gawainchin/fm-analytics-hub">Browse the source on GitHub</a>
       </div>

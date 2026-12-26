@@ -64,7 +64,7 @@ img { max-width: 100%; display: block }
 .context { color: var(--teal); font-size: 16px; font-weight: 620; gap: 10px }
 .context::before { content: ""; width: 23px; height: 3px; background: currentColor }
 h1, h2 { text-wrap: balance }
-h1 { font-weight: 840; font-size: clamp(40px, 5.00vw, 72px); line-height: 1; letter-spacing: -.039em; margin: 23px 0 }
+h1 { font-weight: 840; font-size: clamp(40px, 4.9vw, 66px); line-height: 1; letter-spacing: -.039em; margin: 23px 0 }
 .intro { font-size: clamp(17px, 1.36vw, 20px); color: var(--copy); line-height: 1.5; max-width: 44ch }
 .watch { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 8px; color: var(--teal); font-weight: 650; text-decoration: none }
 .watch:hover { color: var(--front); text-decoration: underline }
@@ -261,11 +261,27 @@ footer span, footer a { color: var(--front); white-space: nowrap; font-weight: 6
   #pairs { font-size: 13px }
   #pairs caption { font-size: 15px }
 }
-
-.story-links { display:flex; flex-wrap:wrap; column-gap:22px; margin-top:10px }
+.story-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px 21px; margin-top:20px }
 .story-links .watch { margin:0; font-size:15px }
-@media(max-width:430px) {
-  .story-links { column-gap:14px }
-  .story-links .watch { font-size:14px; gap:5px }
+.demo-note { font-size:14px; line-height:1.45; color:var(--quiet); margin-top:13px }
+.board .tabs button { scroll-margin-top:12px }
+@media (max-width:830px) {
+  .story-links { margin-top:14px }
+  .story-links .cta { min-height:44px; padding:10px 16px }
+  .demo-note { margin-top:9px }
+  .plots figure { display:flex; flex-direction:column }
+  .plots figcaption { order:-1; padding:0 0 10px }
+  .plots .plot-top { order:-2; margin-bottom:5px }
+}
+@media (max-width:430px), (min-width:831px) and (max-width:1020px) {
+  .story-links { column-gap:15px }
+  .story-links .watch { font-size:14px; gap:6px }
   .story-links .watch svg { width:18px }
+  .story-links .cta { font-size:14px; padding-inline:12px }
+  .demo-note { font-size:13px }
+}
+@media (max-width:355px) {
+  .story-links { column-gap:11px }
+  .story-links .watch { font-size:13px }
+  .story-links .watch svg { display:none }
 }

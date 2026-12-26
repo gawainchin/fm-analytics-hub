@@ -18,7 +18,7 @@
     goals: "The numbered points mark the final four completed passes and the shot in each move. Step through the two sequences together. Connecting lines join recorded pass endpoints. They do not track the path of the ball or a player’s run. Shot values are fictional expected goals (xG).",
   };
   const readings = [
-    ["More time in the box", "Nico Vale appeared in the box in 21 of 450 samples before the break and 138 of 450 after it. He scored twice despite receiving five fewer passes."],
+    ["More time in the box", "Vale was inside the box for 21 of 450 recorded positions in the first half and 138 of 450 in the second. Compare the cluster around the centre circle with the one near the penalty spot."],
     ["Quinn supplied both goals", "Ellis Quinn received 17 passes after the break, up from nine. He found Nico Vale with the final pass for both goals. Open Goals to compare the moves."],
     ["Arlen moved into the box", "Joel Arlen went from zero recorded positions in the box to 57. He took no shots but played the pass to Ellis Quinn just before the winning assist."],
   ];
@@ -215,6 +215,9 @@
       '<span class="key"><i class="pass"></i>Completed pass</span><span>1–4 passers</span><span>5 shot location</span>');
   }
   function render(){
+    const link = byId("go-to-play");
+    link.href = mode === "goals" ? "#heatmaps" : "#goals";
+    link.textContent = mode === "goals" ? "Compare heatmaps" : "Trace both goals";
     plots.replaceChildren();
     player.hidden = mode !== "movement";
     label.hidden = mode === "movement";
@@ -230,7 +233,18 @@
       onChange(button.dataset[key]);
     });
   }
-  choose("[data-mode]","mode",value=>{mode=value;render();});
+  // A shared match link must open the same evidence, including on a fresh visit.
+  const views = [...document.querySelectorAll("[data-mode]")];
+  function selectView(view) {
+    views.forEach(button => button.setAttribute("aria-pressed", String(button === view)));
+    mode = view.dataset.mode;
+    render();
+  }
+  function followLink() {
+    const view = views.find(button => "#" + button.id === location.hash);
+    if (view) selectView(view);
+    else if (!location.hash || location.hash === "#match") selectView(views[0]);
+  }
   player.addEventListener("change",render);
   step.addEventListener("input",render);
   const commands = byId("commands");
@@ -262,8 +276,17 @@
       byId("copy-status").textContent="Selected. Use your copy shortcut.";
     }
   });
-  if(typeof matchData !== "undefined") render();
+  if(typeof matchData !== "undefined") {
+    views.forEach(view => view.addEventListener("click", () => {
+      if (mode !== view.dataset.mode) selectView(view);
+      history.replaceState(null, "", "#" + view.id);
+    }));
+    window.addEventListener("hashchange", followLink);
+    if (views.some(button => "#" + button.id === location.hash)) followLink();
+    else render();
+  }
   else {
+    byId("go-to-play").hidden = true;
     plots.textContent="Couldn’t load the fictional match. Reload the page or run the demo locally.";
     document.querySelectorAll("[data-mode], #player").forEach(item=>item.disabled=true);
   }
