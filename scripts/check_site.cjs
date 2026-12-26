@@ -32,6 +32,12 @@ async function check(browser, url, width) {
   await page.locator('.pitch canvas').first().waitFor()
   await page.evaluate(() => document.fonts.ready)
   await fits()
+  const header = await page.locator('.mast a:visible').evaluateAll(links => links.map(link => {
+    const {left, right, height} = link.getBoundingClientRect()
+    return {left, right, height, width: link.clientWidth, content: link.scrollWidth}
+  }))
+  assert.ok(header.every((link, i) => link.height <= 36 && link.content <= link.width + 1 &&
+    (i === 0 || link.left - header[i - 1].right >= 8)), 'Keep the name and navigation legible on one line')
   assert.equal(await page.locator('canvas').count(), 2)
   assert.deepEqual(await page.locator('figcaption strong').allTextContents(), ['5% in the box','31% in the box'])
   assert.ok(await page.evaluate(() => Array.from(document.querySelectorAll('canvas')).every(c => {
