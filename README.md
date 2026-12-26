@@ -1,16 +1,21 @@
 # <img src="docs/mark.svg" alt="" width="36" height="36"> FM Analytics Hub
 
-Northbridge are 1–0 down at half-time. Nico Vale has had three shots. Do you take him off?
+You’re 1–0 down at half-time. Three shots, no goals. Your cursor is over **Substitute Vale**. Would you click?
 
-[**Explore the match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Trace both goals](https://gawainchin.github.io/fm-analytics-hub/#goals) · [Watch Vale’s second half (30s)](https://gawainchin.github.io/fm-analytics-hub/#video)
+[**Explore the match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Trace both goals](https://gawainchin.github.io/fm-analytics-hub/#goals)
 
 FM Analytics Hub puts the two halves of a Football Manager match side by side. **The browser demo uses a fictional club.** You can explore Northbridge’s match without installing anything. The demo can’t open your own saves or replays.
+
+| [Watch the match review · 30s](https://gawainchin.github.io/fm-analytics-hub/#video) | [Watch the guided MCP chat · 30s](https://gawainchin.github.io/fm-analytics-hub/#mcp-video) |
+| --- | --- |
+| [![Take Vale off?](docs/FM-Analytics-Hub-Cover.jpg)](https://gawainchin.github.io/fm-analytics-hub/#video) | [![Go long next time?](docs/FM-Analytics-Hub-MCP.jpg)](https://gawainchin.github.io/fm-analytics-hub/#mcp-video) |
+| Check where Vale took his shots before judging his finishing. | You remember one awful pass. How often did playing out actually put you in danger? |
 
 [**Compare the four skins**](#choose-a-skin) · [Try Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) · [Open Football Annual](https://gawainchin.github.io/fm-analytics-hub/?skin=annual)
 
 ## Kingswell United 1–2 Northbridge FC
 
-Vale stayed on and scored twice. He received five fewer passes after half-time but took twice as many shots. Where did he find the space?
+Vale stayed on and scored twice. The shot map shows what changed. Only one of his three first-half attempts came from inside the box. All six did after the break.
 
 [![Nico Vale’s first and second halves. His share of recorded positions in the box rose from 5% to 31%.](docs/preview.png)](https://gawainchin.github.io/fm-analytics-hub/)
 
@@ -18,11 +23,12 @@ Vale stayed on and scored twice. He received five fewer passes after half-time b
 | --- | ---: | ---: |
 | [Passes Vale received](https://gawainchin.github.io/fm-analytics-hub/#heatmaps) | 20 | 15 |
 | Vale’s shots | 3 | 6 |
+| Shots from inside the box | 1 of 3 | 6 of 6 |
 | [Vale’s recorded positions inside the box](docs/vale.png) | 21/450 | 138/450 |
 | [Median distance between Vale and Quinn](https://gawainchin.github.io/fm-analytics-hub/#front-three) | 18.8 m | 12.0 m |
 | [Completed passes out of defence](https://gawainchin.github.io/fm-analytics-hub/#build-up) | 16/26 | 23/26 |
 
-[Follow the equaliser and winner](https://gawainchin.github.io/fm-analytics-hub/#goals) pass by pass. Ellis Quinn supplied both assists. Compare where he played the final ball at 54:05 and 78:20.
+[Follow the equaliser and winner](https://gawainchin.github.io/fm-analytics-hub/#goals) pass by pass. Ellis Quinn supplied both assists. Pause on Quinn at 54:05 and 78:20. He receives the ball further infield for the winner. His final pass is about 16 metres, down from 30 for the equaliser. These are straight-line estimates from the pass endpoints.
 
 Northbridge asked for shorter passes and narrower wingers at the break. The comparison shows how the match changed. It cannot isolate the effect of either instruction. The spacing figures use shared samples during selected attacking passages.
 
@@ -41,7 +47,7 @@ Use **Skin** in the Office header, in an open review or on the [match report](ht
 
 [![The four Northbridge Office skins](docs/skins.png)](docs/skins.png)
 
-See all four skins in the [match review](https://gawainchin.github.io/fm-analytics-hub/#video) and the [guided MCP chat](https://gawainchin.github.io/fm-analytics-hub/#mcp-video). Each film lasts 30 seconds.
+Both films use all four skins. The opening dilemmas are staged with generated artwork and illustrative controls. The comparisons use Northbridge’s fictional match data. The Hub reviews completed matches and makes no changes to your game.
 
 Switching keeps your current report and any unsaved review in place. Only the appearance is remembered in browser storage. The Office and GitHub Pages remember separate choices. If storage is disabled, you can still switch for the current page. The earlier offline archive retains its original appearance.
 
@@ -76,6 +82,10 @@ The app opens at [127.0.0.1:27218](http://127.0.0.1:27218/). Use Ctrl+C in the t
 **You** — Did we play out better after half-time?
 
 **Analyst** — Northbridge completed 16 of 26 passes out of defence before half-time and 23 of 26 after it.
+
+**You** — How often did those losses lead to danger?
+
+**Analyst** — Quick threats followed 6 of 10 lost exits before the break and 1 of 3 afterwards.
 
 **You** — Show me a failed pass from that match.
 
