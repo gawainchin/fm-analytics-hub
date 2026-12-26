@@ -4,7 +4,9 @@
 
 [**Explore the interactive match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Download the offline report](https://github.com/gawainchin/fm-analytics-hub/releases/download/v3.2.4/fm-analytics-hub-3.2.4-offline-report.zip) · [Set up MCP](MCP.md)
 
-[![Northbridge won 2–1 after going in a goal down. Compare Nico Vale’s first- and second-half heatmaps.](docs/preview.png)](https://gawainchin.github.io/fm-analytics-hub/)
+[**▶ Watch the 30-second introduction**](https://gawainchin.github.io/fm-analytics-hub/#video) · [Open the MP4 (4.9 MB)](https://gawainchin.github.io/fm-analytics-hub/FM-Analytics-Hub-Intro.mp4)
+
+[![Watch the FM Analytics Hub introduction. Follow Northbridge’s 2–1 comeback through pass maps, player heatmaps and the winning goal.](docs/FM-Analytics-Hub-Cover.jpg)](https://gawainchin.github.io/fm-analytics-hub/#video)
 
 The **3.2.4 public edition** runs on a fictional Northbridge FC career. It includes the analytics engine, local web app, SQLite storage, PNG renderer and read-only tools. You can run it without a game installation or AI account. This edition cannot open your own `.fm` save or replay files.
 

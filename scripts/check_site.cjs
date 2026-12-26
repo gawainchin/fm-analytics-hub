@@ -32,6 +32,21 @@ async function check(browser, url, width) {
   await page.locator('.pitch canvas').first().waitFor()
   await page.evaluate(() => document.fonts.ready)
   await fits()
+  await page.locator('.watch').click()
+  assert.equal(new URL(page.url()).hash, '#video')
+  const video = page.locator('#video video')
+  assert.ok(await video.evaluate(async el => {
+    const cover = new Image()
+    cover.src = el.poster
+    await cover.decode()
+    return el.paused && !el.autoplay && el.controls && el.playsInline && el.preload === 'none' &&
+      el.src === document.querySelector('#video a[download]').href && cover.naturalWidth === 1280 &&
+      el.getBoundingClientRect().right <= innerWidth + 1
+  }))
+  await page.locator('#video summary').press('Enter')
+  assert.ok(await page.locator('#video details p').first().isVisible())
+  await page.locator('#video summary').press('Enter')
+  await page.locator('#match').scrollIntoViewIfNeeded()
   const header = await page.locator('.mast a:visible').evaluateAll(links => links.map(link => {
     const {left, right, height} = link.getBoundingClientRect()
     return {left, right, height, width: link.clientWidth, content: link.scrollWidth}
@@ -65,7 +80,7 @@ async function check(browser, url, width) {
   await page.keyboard.press('End')
   assert.deepEqual(await page.locator('figcaption strong').allTextContents(), ['Nico Vale','Nico Vale'])
   assert.match(await page.locator('#plots').innerText(), /78:23/)
-  await page.locator('summary').press('Enter')
+  await page.locator('#method summary').press('Enter')
   assert.ok(await page.locator('#method-copy').isVisible())
   await fits()
   await click('Heatmaps')

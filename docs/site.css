@@ -66,7 +66,13 @@ img { max-width: 100%; display: block }
 h1, h2 { text-wrap: balance }
 h1 { font-weight: 840; font-size: clamp(40px, 5.00vw, 72px); line-height: 1; letter-spacing: -.039em; margin: 23px 0 }
 .intro { font-size: clamp(17px, 1.36vw, 20px); color: var(--copy); line-height: 1.5; max-width: 44ch }
-.fixture { margin: 28px 0 25px; padding-block: 20px 22px; border-block: 1px solid var(--line) }
+.watch { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 8px; color: var(--teal); font-weight: 650; text-decoration: none }
+.watch:hover { color: var(--front); text-decoration: underline }
+.film { border-top: 1px solid var(--line) }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid #425776; border-radius: 7px; background: #091423 }
+.film details { margin-top: 13px; font-size: 15px }
+.film details p { margin-block: 6px; font-size: 15px }
+.fixture { margin: 14px 0 25px; padding-block: 20px 22px; border-block: 1px solid var(--line) }
 .fixture p { flex-wrap: wrap; gap: 0 8px; color: var(--quiet); font-size: 13px; font-weight: 520; margin-bottom: 14px; justify-content: center }
 .score { justify-content: space-between; gap: 9px; font-size: 16px; font-weight: 680; line-height: 1.14; letter-spacing: -.01em }
 .score div { gap: 11px; flex: 1 }
@@ -162,7 +168,7 @@ footer span, footer a { color: var(--front); white-space: nowrap; font-weight: 6
   .story { padding-top: 0 }
   h1 { font-size: clamp(43px, 9.4vw, 60px); margin: 16px 0 }
   .intro { max-width: 58ch }
-  .fixture { margin: 20px 0 0; padding: 16px 0 18px }
+  .fixture { margin: 10px 0 0; padding: 16px 0 18px }
   .score { max-width: 450px; font-size: 16px; margin-inline: auto }
   .score div { gap: 11px }
   .score img { width: 30px }
