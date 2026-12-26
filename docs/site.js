@@ -2,6 +2,15 @@
 (() => {
   "use strict";
   const byId = id => document.getElementById(id);
+  const officePreview = document.querySelector('.office-preview')
+  function previewSkin() {
+    const skin = document.documentElement.dataset.skin
+    const file = skin === 'fm' ? 'office.png' : 'office-' + skin + '.png'
+    officePreview.href = file
+    officePreview.querySelector('img').src = file
+  }
+  previewSkin()
+  new MutationObserver(previewSkin).observe(document.documentElement, {attributes:true, attributeFilter:['data-skin']})
   const plots = byId("plots");
   const player = byId("player");
   const tool = byId("tool");

@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 TOPICS = ("exits", "example", "risk", "map", "vale", "form")
 ASSETS = {"site.css", "chat.css", "chat.js", "mark.svg", "northbridge.svg",
-          "kingswell.svg", "fonts/archivo-latin.woff2"}
+          "kingswell.svg", "fonts/archivo-latin.woff2", "skins/skin.js",
+          "skins/site-skins.css", "skins/favicon.svg", "skins/annual.woff2",
+          "skins/pixel.woff2"}
 HOST = "127.0.0.1"
 
 

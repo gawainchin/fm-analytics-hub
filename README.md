@@ -1,10 +1,12 @@
-# FM Analytics Hub
+# <img src="docs/mark.svg" alt="" width="36" height="36"> FM Analytics Hub
 
 Review a Football Manager match, compare the two halves and decide what to try next.
 
 [**Explore the match report**](https://gawainchin.github.io/fm-analytics-hub/) · [Trace both goals](https://gawainchin.github.io/fm-analytics-hub/#goals) · [Watch the 30-second match review](https://gawainchin.github.io/fm-analytics-hub/#video)
 
 **Fictional demo.** The public edition uses Northbridge FC. It cannot open your own Football Manager saves or replays. You can explore the report in your browser without installing anything.
+
+[**Compare the four skins**](#choose-a-skin) · [Try Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) · [Open Football Annual](https://gawainchin.github.io/fm-analytics-hub/?skin=annual)
 
 ## Kingswell United 1–2 Northbridge FC
 
@@ -25,6 +27,21 @@ Nico Vale received five fewer passes after half-time, yet he took twice as many 
 Northbridge asked for shorter passes and narrower wingers at the break. The comparison shows how the match changed. It cannot isolate the effect of either instruction. The spacing figures use shared samples during selected attacking passages.
 
 [Open the full heatmaps](docs/vale.png) · [Compare the front three](docs/front-three.png) · [Download the offline report](https://github.com/gawainchin/fm-analytics-hub/releases/download/v3.2.4/fm-analytics-hub-3.2.4-offline-report.zip)
+
+## Choose a skin
+
+Use **Skin** in the Office header, in an open review or on the [match report](https://gawainchin.github.io/fm-analytics-hub/). Try the same comeback in four styles.
+
+| Open the report | What changes | Office preview |
+| --- | --- | --- |
+| [FM Classic](https://gawainchin.github.io/fm-analytics-hub/?skin=fm) | The default navy desk with a blue club rail and a match inbox | [Office](docs/office.png) |
+| [Classic CM](https://gawainchin.github.io/fm-analytics-hub/?skin=cm) | Compact tables, green backgrounds and yellow highlights | [Office](docs/office-cm.png) |
+| [Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) | Pixel shirts, floodlights and a stadium scoreboard | [Office](docs/office-pixel.png) |
+| [Football Annual](https://gawainchin.github.io/fm-analytics-hub/?skin=annual) | Print-style headlines, cream paper and an illustrated match story | [Office](docs/office-annual.png) |
+
+[![The four Northbridge Office skins](docs/skins.png)](docs/skins.png)
+
+Switching keeps your current report and any unsaved review in place. Only the appearance is remembered in browser storage. The Office and GitHub Pages remember separate choices. If storage is disabled, you can still switch for the current page. The earlier offline archive retains its original appearance.
 
 ## The Manager’s Office
 

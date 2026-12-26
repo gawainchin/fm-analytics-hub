@@ -1,4 +1,4 @@
-# FM Analytics Hub 3.2.4 · Developer guide
+# FM Analytics Hub · Developer guide
 
 The public edition has one deterministic input, [`sample_career.build_book()`](sample_career.py). It builds a season, complete match timelines, team totals, player sheets, tracking, a scout summary and two dated squad observations. A digest of the generated inputs identifies the snapshot. There is no live game connection, save-file reader, cloud sync or hosted analytics endpoint in this edition.
 
@@ -93,3 +93,13 @@ The site self-hosts [Archivo](https://github.com/Omnibus-Type/Archivo) under its
 After installing the test dependencies and Office npm packages, run `.venv/bin/python -B -m unittest -v test_chat` and `.venv/bin/python -B chat_demo.py --check`. The first exercises the loopback boundary and all six answers. The second compares the recorded replies and the exact PNG with the stdio server. Use `--record` to regenerate the fictional replies after reviewing data changes. The visual check expects the same renderer and fonts as the published PNG.
 
 Run `node scripts/check_chat.cjs` to exercise the public replay with Chromium. The local client sends only an allowed topic to its loopback endpoint. The server selects fixed read-only requests. Neither mode forwards the text input, stores conversations or exposes a generic MCP proxy.
+
+## Skins and artwork
+
+The Office and Pages share [the preference script](docs/skins/skin.js). A native Skin menu sets a root HTML attribute. The controls in the header and review dialog stay synchronised without remounting the report. Only the appearance key `fm-analytics-hub.skin.v1` is stored in the browser. Skin changes never send requests to the notebook or analytics APIs. A `?skin=pixel` link previews a style without changing the saved choice. Changing the menu removes that URL override.
+
+The [Office build](office/skin-build.mjs) maps existing interface colours to CSS variables with the original FM Classic colours as fallbacks. [Office skins](office/skins.css) change the club desk, reports and controls. [Pages skins](docs/skins/site-skins.css) apply to the interactive match and chat. The exported charts retain their fixed comparison colours.
+
+The through-ball logo is separate from Northbridge’s club badge. The Pixel shirts are decorative home and away markers. Football Annual uses a generated illustration for the fictional Northbridge comeback. The fonts include [Fraunces](docs/skins/Fraunces-OFL.txt) and [Press Start 2P](docs/skins/Press-Start-2P-OFL.txt). All assets load locally.
+
+Run `npm --prefix office test` after rebuilding the Office and `node scripts/check_skins.cjs` for the static site. The latter also accepts a deployed Pages URL. To capture new Office examples, set `SKIN_SCREENSHOTS` to a writable directory before running `node office/test-demo.cjs`. Only use fictional home screenshots on the public page.

@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42">
-  <title>FM Analytics Hub</title>
-  <rect width="42" height="42" rx="8" fill="#63ead0"/>
-  <g fill="none" stroke="#0b1829" stroke-width="2.5" stroke-linecap="square">
-    <path d="M8 33V9h26v24zM8 21h26M16 9v5h10V9M16 33v-5h10v5"/>
-    <circle cx="21" cy="21" r="4"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="FM Analytics Hub"><title>FM Analytics Hub</title><path stroke="#6CECD2" stroke-width="9" fill="none" d="M11 67V11H89V67Q79 82 50 93L36 87M34 11V27H66V11"/><circle fill="#6CECD2" cx="27" cy="46" r="7"/><circle fill="#6CECD2" cx="73" cy="65" r="7"/><path fill="#6CECD2" fill-rule="evenodd" d="M10 85L47 48H39V39H62V62H53V55L17 92Z"/></svg>

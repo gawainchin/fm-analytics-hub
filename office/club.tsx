@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {Check,day,Decision,evidence,Game,Match,Office,Rating,targetFor,venue} from './model'
+import {HubMark,SkinPicker} from './skin'
 import {paths} from './icons'
 import {metric} from './evidence'
 import {buildUpSummary} from './build-up'
@@ -62,11 +63,12 @@ export function ClubHeader({office,page,go,questions,notebook,fixture,read}:Acti
             <Icon id={label==='Analysis'&&!office.analytics?'Analysis':icon}/>{label==='Analysis'&&office.analytics?'Match history':label}{label==='Inbox'&&unread>0&&<span className="count" title={unread+' unread reports'}>{unread}</span>}</button>)}
       </div>)}
       <div className="railend"><button onClick={()=>{toggle(false);notebook()}}><Icon id="notes"/>Notebook</button>
-        <div className="wordmark">FM ANALYTICS HUB</div>
+        <div className="wordmark"><HubMark/>FM ANALYTICS HUB</div>
       </div>
     </nav>
     <div className="ribbon">
       <div className="location"><h1>{page==='Analysis'&&office.analytics?'Match history':page}</h1><span>{page==='Home'?'Manager’s Office':club+' · '+timeline}</span></div>
+      <SkinPicker/>
       <div className="cal"><Icon id="Matchday"/><div><strong>{day(today,{weekday:'long'})}</strong><span>{dateText(today)}</span></div></div>
       {page==='Inbox'&&next?<button className="advance" onClick={()=>fixture(next)}>Next match <Icon id="next"/></button>:
         <button className="advance" onClick={()=>change('Inbox')}>Go to inbox <Icon id="next"/></button>}
@@ -88,7 +90,7 @@ function Scoreboard({ctx,next}:{ctx:Actions,next?:Match}){
   const team=(name:string)=><div className="side"><Art name={name}/><strong>{name}</strong></div>
   return <section className={'box scoreboard '+(next?'fixture':'last')}>
     <CardTitle title={next?'Next match':'Last match'} icon={next?'Matchday':'ball'} label={match.competition}/>
-    <div className="result">
+    <div className="result" data-cover={!next&&match.match===8104?'vale':undefined}>
       {team(home?club:match.opponent)}
       <div className="tally">{score?<strong>{score[home?0:1]} <em>–</em> {score[home?1:0]}</strong>:<strong>{next?'v':loading?'…':'–'}</strong>}
         <span>{day(match.date,{weekday:'short',day:'numeric',month:'short'})}</span></div>
@@ -260,6 +262,7 @@ function Inbox({ctx}:{ctx:Actions}){
 export function Dashboard({ctx}:{ctx:Actions}){
   const next=ctx.office.config.fixtures.find(f=>!f.played)
   return <div className={'dashboard '+(ctx.page==='Inbox'?'inbox-only':'')}>
+    {ctx.page==='Home'&&<div className="annual-mast"><span>Football Annual</span><small>{ctx.office.profile.club} · {dateText(ctx.office.profile.today)}</small></div>}
     {ctx.page==='Home'&&<div className="matchrow"><Scoreboard ctx={ctx}/>
       {next?<Scoreboard ctx={ctx} next={next}/>:<div className="box"><p className="empty">No upcoming fixture in this snapshot.</p></div>}
       <Form ctx={ctx}/></div>}

@@ -49,6 +49,31 @@ async function run(){
   assert.equal(await page.locator('.thread').count(),3)
   assert.equal(await page.locator('.club img').evaluate(el=>el.naturalWidth>0),true)
   await checkWidth()
+  const looks=['fm','cm','pixel','annual']
+  const picker=page.locator('.top [data-skin-picker]:visible, .mobile-skin [data-skin-picker]:visible')
+  async function applySkin(skin, target=picker) {
+    await target.selectOption(skin)
+    await page.evaluate(async()=>{await document.fonts.ready})
+    assert.equal(await page.getAttribute('html','data-skin'),skin)
+    await checkWidth()
+  }
+  for(const width of [1366,390,320,900]){
+    await page.setViewportSize({width,height:900})
+    for(const skin of looks){
+      await applySkin(skin)
+      assert.match(await page.locator('.reader').innerText(),/16\s*\/\s*26/)
+      if(process.env.SKIN_SCREENSHOTS && [1366,390].includes(width)){
+        await page.evaluate(()=>window.scrollTo(0,0))
+        await page.waitForTimeout(150)
+        await page.screenshot({path:path.join(process.env.SKIN_SCREENSHOTS,skin+'-'+width+'.png')})
+      }
+    }
+  }
+  await page.setViewportSize({width:1366,height:900})
+  await page.reload()
+  await button('Review the evidence').waitFor()
+  assert.equal(await picker.inputValue(),'annual')
+  await applySkin('fm')
   await click('Pre-match briefing')
   await page.getByText('Across 3 recorded matches').waitFor()
   assert.match(await page.getByRole('dialog').innerText(),/4\.2\s+3\.9/)
@@ -57,6 +82,12 @@ async function run(){
   await click('Keep')
   const memo='Check the first three passes after a turnover.'
   await page.locator('#watch').fill(memo)
+  for(const skin of looks){
+    await applySkin(skin,page.locator('dialog [data-skin-picker]'))
+    assert.equal(await page.locator('#watch').inputValue(),memo)
+    assert.equal(await picker.inputValue(),skin)
+    if(process.env.SKIN_SCREENSHOTS)await page.screenshot({path:path.join(process.env.SKIN_SCREENSHOTS,skin+'-review.png')})
+  }
   await page.locator('.decision-form .act').click()
   await click('Open match plan')
   await page.locator('#watch').fill(memo+' Compare halves.')
@@ -75,9 +106,19 @@ async function run(){
   await click('Close')
   await click('Open Match Centre')
   await page.locator('.card-title').filter({hasText:'Tactical Room'}).waitFor()
+  const fixture=page.getByLabel('Match to review',{exact:true})
+  const selected=await fixture.inputValue()
+  for(const skin of looks){
+    await applySkin(skin)
+    assert.equal(await fixture.inputValue(),selected)
+  }
   await click('Analytics')
   await page.locator('.an-report').waitFor()
   await checkWidth()
+  for(const skin of looks){
+    await applySkin(skin)
+    if(process.env.SKIN_SCREENSHOTS)await page.screenshot({path:path.join(process.env.SKIN_SCREENSHOTS,skin+'-analytics.png')})
+  }
   for(const area of ['change','creation','combinations','spacing','opposition','trends','recruitment','cover','memory']){
     await page.getByLabel('Report',{exact:true}).selectOption(area)
     if(area==='memory'){

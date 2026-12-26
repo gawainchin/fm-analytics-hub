@@ -11,6 +11,9 @@ import './classic.css'
 import {Analytics} from './analytics'
 import {Decisions} from './release'
 
+import {HubMark,SkinPicker} from './skin'
+import './skins.css'
+
 type Panel={title:string,match?:Match,d?:Decision,c?:Check,returnTo?:Check,draft?:string,goalId?:number,suggestion?:StaffDraft}
 const arrow=<span className="end"><Icon id="right"/></span>
 
@@ -43,7 +46,7 @@ function App(){
     }catch{setFailed(true)}
   }
   useEffect(()=>{void load()},[])
-  if(!initial)return <main className="wrap intro"><h1>FM Analytics Hub · Northbridge FC</h1>
+  if(!initial)return <main className="wrap intro"><HubMark/><h1>FM Analytics Hub · Northbridge FC</h1>
     {failed?<><p role="alert">Couldn’t open the demo. Check that the local server is running.</p>
       <button className="act" onClick={()=>void load()}>Try again</button></>:<p role="status">Opening the demo…</p>}</main>
   return <Desk initial={initial}/>
@@ -192,6 +195,7 @@ function Desk({initial}:{initial:Office}){
   const ctx={page,go,office,game,loading,questions,manual,read,markRead,saved,carried,plan,source,fixture,
     notebook:()=>open({title:'Notebook'})}
   return <><ClubHeader {...ctx}/><main className="workspace">
+    <div className="mobile-skin"><span><HubMark/>FM Analytics Hub</span><SkinPicker/></div>
     <div className="demo-strip"><strong>Fictional demo</strong><span>{profile.manager} · {club}</span><span>Notes stay on this device</span></div>
     {office.backupWarning&&<div role="alert" className="veto">Your notes are saved locally. Automatic backup failed. Download a copy from Notebook.</div>}
     {notice&&<div role="status" className="notice line">{notice}<button aria-label="Dismiss" onClick={()=>setNotice('')}><Icon id="close"/></button></div>}
@@ -205,6 +209,7 @@ function Desk({initial}:{initial:Office}){
         {deciding&&<button className="jump" onClick={jumpToVerdict}>{atVerdict?'Evidence ↑':'Your verdict ↓'}</button>}
         {panel?.returnTo&&<button className="back-plan" onClick={()=>plan(panel.returnTo!)}>Back to plan</button>}
         <button className="close" aria-label="Close" onClick={close}><Icon id="close"/></button></div>
+      {panel&&<div className="dialog-skin"><SkinPicker/></div>}
       <div className="body">{panel&&content(panel)}</div>
     </dialog>
   </main></>
