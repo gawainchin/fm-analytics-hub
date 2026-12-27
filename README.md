@@ -11,7 +11,7 @@ FM Analytics Hub puts the two halves of a Football Manager match side by side. *
 | [![Take Vale off?](docs/FM-Analytics-Hub-Cover.jpg)](https://gawainchin.github.io/fm-analytics-hub/#video) | [![Go long next time?](docs/FM-Analytics-Hub-MCP.jpg)](https://gawainchin.github.io/fm-analytics-hub/#mcp-video) |
 | Check where Vale took his shots before judging his finishing. | You remember one awful pass. How often did playing out actually put you in danger? |
 
-[**Compare the four skins**](#choose-a-skin) · [Try Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) · [Open Football Annual](https://gawainchin.github.io/fm-analytics-hub/?skin=annual)
+[**Compare the four skins**](#choose-a-skin) · [Try Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) · [Open Floodlights](https://gawainchin.github.io/fm-analytics-hub/?skin=floodlights)
 
 ## Kingswell United 1–2 Northbridge FC
 
@@ -42,8 +42,8 @@ Use **Skin** in the Office header, in an open review or on the [match report](ht
 | --- | --- | --- |
 | [FM Classic](https://gawainchin.github.io/fm-analytics-hub/?skin=fm) | The default navy desk with a blue club rail and a match inbox | [Office](docs/office.png) |
 | [Classic CM](https://gawainchin.github.io/fm-analytics-hub/?skin=cm) | Compact tables, green backgrounds and yellow highlights | [Office](docs/office-cm.png) |
-| [Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) | Pixel shirts, floodlights and a stadium scoreboard | [Office](docs/office-pixel.png) |
-| [Football Annual](https://gawainchin.github.io/fm-analytics-hub/?skin=annual) | Print-style headlines, cream paper and an illustrated match story | [Office](docs/office-annual.png) |
+| [Pixel](https://gawainchin.github.io/fm-analytics-hub/?skin=pixel) | Pixel shirts, a retro terrace and arcade lettering | [Office](docs/office-pixel.png) |
+| [Floodlights](https://gawainchin.github.io/fm-analytics-hub/?skin=floodlights) | A charcoal match desk with amber numerals and a stadium scoreboard | [Office](docs/office-floodlights.png) |
 
 [![The four Northbridge Office skins](docs/skins.png)](docs/skins.png)
 

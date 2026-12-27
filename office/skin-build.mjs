@@ -33,7 +33,7 @@ export const skinStyles = {
 }
 export async function skinAssets(source) {
   await mkdir('dist/assets',{recursive:true})
-  for (const name of ['skin.js','mark.svg','favicon.svg','terrace.webp','red.svg','blue.svg','vale.webp','annual.woff2','pixel.woff2']) {
+  for (const name of ['skin.js','mark.svg','favicon.svg','terrace.webp','red.svg','blue.svg','barlow-condensed.woff2','pixel.woff2']) {
     await copyFile((name==='mark.svg'?source+'/..':source)+'/'+name,'dist/assets/'+name)
   }
 }

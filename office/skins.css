@@ -1,5 +1,5 @@
 @font-face{font-family:Press;src:url(/assets/pixel.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Annual;src:url(/assets/annual.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(/assets/barlow-condensed.woff2) format('woff2');font-weight:700;font-display:swap}
 .hub-mark{display:inline-block;flex:none;width:26px;height:26px;background:var(--aqua);mask:url(/assets/mark.svg) center/contain no-repeat}
 .wordmark{padding-inline:6px;letter-spacing:.6px;color:var(--ink)}
 .skin-picker,.mobile-skin>span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650}
@@ -62,61 +62,125 @@
 [data-skin=pixel] .scoreboard .short-date{color:#fff}
 [data-skin=pixel] .shirt{shape-rendering:crispEdges}
 [data-skin=pixel] tbody{font-family:ui-monospace,monospace}
-:root[data-skin=annual]{
- color-scheme:light;--skin-canvas:#f7f1e1;--skin-surface:#fffbed;--skin-raised:#eee6d2;--skin-selected:#e4dac1;
- --skin-text:#142422;--skin-muted:#3b4945;--skin-link:#9e2917;--skin-rule:#b6ae96;
- --aqua:#a22c18;--green:#146050;--club:#efe7d3;--gap:17px
-}
-[data-skin=annual] :focus-visible{outline-color:#a22c18}
-[data-skin=annual] :is(.location h1,.identity strong,h2,h3,.tally strong,.centre-score b,.thread strong,.team-name){font-family:Annual,Georgia,serif;letter-spacing:-.03em;font-weight:780}
-[data-skin=annual] .location h1{font-size:29px}
-[data-skin=annual] .card-title h2{font-size:18px}
-[data-skin=annual] :is(.top nav,.top .club,.ribbon,.last .result,.centre-result){background:var(--skin-canvas)}
-[data-skin=annual] .top{color:var(--ink)}
-[data-skin=annual] :is(.top .club,.ribbon){border-bottom:4px solid var(--ink)}
-[data-skin=annual] :is(.box,.panel,dialog,.act,button,.skin-picker select){border-radius:0}
-[data-skin=annual] .box{border:0;border-top:2px solid var(--ink)}
-[data-skin=annual] .card-title{background:transparent;border-bottom:1px solid var(--ink)}
-[data-skin=annual] :is(.top nav button[aria-current],.advance,.count,.act,.act:hover){background:#192e29;color:#fff8e6;box-shadow:none}
-[data-skin=annual] :is(.jump,.back-plan,.key-moment summary,.body .finding h3,.key-moment .line,.ss-down,.ss-warning,.an-heading strong,.ar-excluded strong,.mv-warning,.problem,.draft-note,.veto,.body .problem,.analysis-results .ar-amber,.an-message[role=alert]){color:#922b1c}
-[data-skin=annual] :is(.notice,.saved,.hint,.W,.good,.D,.average,.L,.chip.done){--skin-muted:#f8f5ec;--skin-link:#fff0cb;--skin-text:#fff}
-[data-skin=annual] .thread[aria-pressed=true]{box-shadow:inset 4px 0 var(--aqua)}
-[data-skin=annual] :is(.tally strong,.centre-score b){color:var(--aqua)}
-[data-skin=annual] .centre-result{border-bottom:1px solid var(--ink)}
-[data-skin=annual] .reader p{font-family:Annual,Georgia,serif}
 @media(max-width:760px){
  [data-skin=pixel] .card-title h2{font:750 15px/1.2 Arial,sans-serif}
  [data-skin=pixel] .tally strong,[data-skin=pixel] .centre-score b{font-size:14px}
  [data-skin=pixel] .side strong{font-size:11px}
- [data-skin=annual] .card-title h2{font-size:16px}
 }
-.annual-mast{display:none}
-[data-skin=annual] .annual-mast{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 20px;border-bottom:4px solid var(--ink);padding:0 0 10px}
-.annual-mast span{font:830 clamp(30px,4vw,54px)/1.1 Annual,Georgia,serif;letter-spacing:-.045em}
-.annual-mast small{font-weight:700;font-size:14px;color:var(--aqua)}
-[data-skin=annual] .scoreboard .short-date{color:var(--skin-muted)}
 [data-skin=cm] .railend .wordmark{color:#fff}
 @media(min-width:1061px){
  [data-skin=cm] .workrow{grid-template-columns:minmax(290px,.88fr) minmax(0,2fr)}
  [data-skin=cm] .workrow:has(.rightcolumn) .rightcolumn{grid-row:1;grid-column:1}
  [data-skin=cm] .workrow:not(:has(.rightcolumn)){grid-template-columns:1fr}
 }
-/* Only Northbridge's illustrated comeback uses this cover. */
-[data-skin=annual] .last [data-cover=vale]{
- background:linear-gradient(#14131144,#141311bd),url(/assets/vale.webp) center 20%/cover;color:white;
- --skin-muted:#fff;--skin-text:#fff;text-shadow:0 1px 4px #000
+
+/* Floodlights. Keep report text in the system face. Use the stadium lettering
+   for team names, scores and short labels, never for the analyst's prose. */
+:root[data-skin=floodlights]{
+ --skin-canvas:#101113;--skin-surface:#1a1c1f;--skin-raised:#25282c;--skin-selected:#363123;
+ --skin-rule:#3b3d41;--skin-text:#fcfaf2;--skin-muted:#c1c2c7;--skin-link:#ffcf56;
+ --club:#18191b;--aqua:#ffca44;--gap:12px;--on-amber:#191300;
+ --stadium:"DIN Condensed","Barlow Condensed","Arial Narrow",sans-serif;
+ --figures:"DIN Alternate","Arial Narrow",sans-serif;
+ --scoreboard:radial-gradient(circle,#2b2b29 .8px,transparent 1px) 0 0/5px 5px var(--skin-canvas)
 }
-[data-skin=annual] [data-cover=vale] .tally strong{color:white}
-[data-skin=annual] :is(.byline,.ar-rate>span){color:#26574c}
-[data-skin=annual] .ar-matrix tbody tr:nth-child(odd){background:#ede6d4}
-[data-skin=annual] .ar-matrix td:nth-child(2) .ar-rate b{background:#26574c}
-[data-skin=annual] .ar-matrix td:nth-child(2) .ar-rate strong{color:#26574c}
-[data-skin=annual] .top nav button[aria-current] .count{background:#fff8e6;color:#182e28}
-[data-skin=annual] :is(.act,.advance,.notice,.saved,.hint,.chip.done) :is(small,span){color:inherit}
-@media(max-width:620px){
- :root[data-skin] .matchrow{grid-template-columns:minmax(0,1fr)}
- :root[data-skin] .side strong{font-size:13px}
- :root[data-skin] .scoreboard .result{padding-block:9px}
- :root[data-skin=pixel] .scoreboard .result{padding-block:12px 21px}
- :root[data-skin=pixel] .tally{min-width:62px}
+[data-skin=floodlights] ::selection{background:var(--aqua);color:var(--on-amber)}
+[data-skin=floodlights] :focus-visible{outline-color:var(--aqua)}
+[data-skin=floodlights] :is(.box,.panel,dialog,.act,.advance,.skin-picker select,.centre-tools select,.mr-actions button){border-radius:3px}
+[data-skin=floodlights] .top{background:var(--club);border-bottom:2px solid var(--aqua)}
+[data-skin=floodlights] :is(.top .club,.ribbon){background:transparent;border:0}
+[data-skin=floodlights] .top nav{background:var(--skin-surface)}
+[data-skin=floodlights] :is(.top nav button,.wordmark,.identity small,.location span,.cal span){color:var(--ink)}
+[data-skin=floodlights] .top nav button:hover{background:var(--skin-raised)}
+[data-skin=floodlights] .top nav button[aria-current],
+[data-skin=floodlights] .mv-switch button[aria-pressed=true],
+[data-skin=floodlights] :is(.advance,.act,.count){
+ background:var(--aqua);color:var(--on-amber);border-color:var(--aqua);box-shadow:none
+}
+[data-skin=floodlights] :is(.act,.advance) :is(small,span){color:inherit}
+[data-skin=floodlights] :is(.act,.advance):hover{color:var(--on-amber);background:#ffdb7d}
+[data-skin=floodlights] :is(.act,.advance,.top nav button[aria-current]):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[data-skin=floodlights] .top nav button[aria-current] .count{background:var(--on-amber);color:var(--aqua)}
+[data-skin=floodlights] .byline{color:var(--aqua)}
+[data-skin=floodlights] .exits i{background:var(--skin-rule);border-radius:1px}
+[data-skin=floodlights] .exits i.completed{background:var(--aqua)}
+[data-skin=floodlights] .thread[aria-pressed=true]{box-shadow:inset 3px 0 var(--aqua)}
+[data-skin=floodlights] .mv-switch{background:var(--skin-raised);gap:0}
+[data-skin=floodlights] .mv-switch button{border-radius:0}
+[data-skin=floodlights] :is(.mobile-skin>span,.card-title h2,.mr-plays h3,.side strong,.centre-score>span,.grouplabel){
+ font-family:var(--stadium);text-transform:uppercase;letter-spacing:.045em;font-weight:700
+}
+[data-skin=floodlights] :is(.mobile-skin>span,.centre-score>span){font-size:18px}
+[data-skin=floodlights] .card-title h2{font-size:19px}
+[data-skin=floodlights] .grouplabel{font-size:14px;letter-spacing:.09em}
+[data-skin=floodlights] :is(.mr-plays h3,.side strong){font-size:16px;line-height:1.15}
+[data-skin=floodlights] :is(.card-title>.icon,.goal-row .icon,.goal-row b,.goal-row time,.mr-moment time,.pass b){color:var(--aqua)}
+[data-skin=floodlights] :is(.goal-row time,.mr-moment time){font:700 15px/1.25 var(--figures)}
+[data-skin=floodlights] :is(.mr-stat b,.goal-row b,.mr-halves strong){font-family:var(--figures);font-weight:700}
+[data-skin=floodlights] :is(.mr-stat b,.goal-row b){font-size:17px}
+[data-skin=floodlights] .mr-halves strong{font-size:19px}
+[data-skin=floodlights] .mr-story h2{font:700 24px/1.1 var(--figures);letter-spacing:0}
+[data-skin=floodlights] .centre-result{background:var(--panel)}
+[data-skin=floodlights] :is(.scoreboard .result,.centre-score){background:var(--scoreboard)}
+[data-skin=floodlights] .centre-score{padding:18px 6px 11px}
+[data-skin=floodlights] :is(.tally,.centre-score>div){
+ background:#0b0c0e;border:1px solid #34353a;border-radius:3px;gap:0;min-width:76px;padding:8px 7px 6px
+}
+[data-skin=floodlights] .centre-score>div{min-width:96px;padding:10px 11px 7px}
+[data-skin=floodlights] :is(.centre-score b,.tally strong,.mr-score b){color:var(--aqua);font:700 38px/1 var(--stadium);letter-spacing:0}
+[data-skin=floodlights] .centre-score b{font-size:48px}
+[data-skin=floodlights] .tally em{font:inherit;color:inherit}
+[data-skin=floodlights] .fixture .tally strong{font-size:28px}
+[data-skin=floodlights] .centre-score small{font-weight:700;color:#f4eada;letter-spacing:1.75px;font-size:10px;text-transform:uppercase}
+[data-skin=floodlights] .mr-score b{font-size:27px;padding-top:4px}
+[data-skin=floodlights] :is(.mr-stats,.mr-findings){--mr-rival:#e2e2df}
+[data-skin=floodlights] .mr-stat [data-us=false] i span{background:#c0c4ce}
+[data-skin=floodlights] :is(.mr-stat i,.mr-halves i){background:#41454a}
+[data-skin=floodlights] .mr-stat i{height:7px;position:relative}
+[data-skin=floodlights] .mr-stat i::after{
+ content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),var(--panel) calc(10% - 1.5px) 10%)
+}
+[data-skin=floodlights] .centre-tools :is(select,.act){background:var(--panel);border:1px solid var(--line)}
+[data-skin=floodlights] .centre-tools .act{color:var(--blue)}
+[data-skin=floodlights] .centre-tools .act:hover{background:var(--skin-raised)}
+[data-skin=floodlights] .centre-totals>p{color:#d2d1cb;font-weight:550}
+[data-skin=floodlights] .ar-matrix td:nth-child(2) .ar-rate b{background:#c0c4ce}
+[data-skin=floodlights] .ar-matrix td:nth-child(2) .ar-rate strong{color:var(--ink)}
+@media(max-width:670px){
+ [data-skin=floodlights] .centre-tools{gap:0}
+ [data-skin=floodlights] .centre-tools .act{background:transparent;border:0;font-size:13px}
+ [data-skin=floodlights] .centre-tools:has(.act)+.centre-result{margin-top:calc(-1 * var(--gap))}
+ [data-skin=floodlights] .centre-result{gap:10px}
+ [data-skin=floodlights] .centre-score{margin:-13px -9px 0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:360px){
+ [data-skin=floodlights] :is(.mobile-skin>span,.centre-score>span){font-size:15px;letter-spacing:.015em}
+ [data-skin=floodlights] .centre-score>div{min-width:74px;padding-inline:5px}
+ [data-skin=floodlights] .tally{min-width:62px;padding-inline:4px}
+ [data-skin=floodlights] .side strong{font-size:14px}
+ [data-skin=floodlights] .mr-score b{font-size:22px}
+}
+
+/* In a narrow home tile, let both names use the full width under the
+   crests. A third grid column would break club names mid-word. */
+[data-skin=floodlights] .scoreboard{container-type:inline-size}
+@container (max-width:305px){
+ [data-skin=floodlights] .scoreboard .result{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:start;padding:8px 4px 6px}
+ [data-skin=floodlights] .scoreboard .tally{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 3px 1px;min-width:48px}
+ [data-skin=floodlights] .scoreboard .tally strong{font-size:24px}
+ [data-skin=floodlights] .scoreboard .tally span{display:none}
+ [data-skin=floodlights] .scoreboard .side{gap:6px}
+ [data-skin=floodlights] .scoreboard .side :is(img,.icon){width:30px;height:30px}
+ [data-skin=floodlights] .scoreboard .side strong{font-size:14px;letter-spacing:0;line-height:1.1;text-wrap:balance}
+ [data-skin=floodlights] .scoreboard .short-date{display:block;text-align:center;font-size:12px;color:var(--muted);padding:2px 0 6px;margin:0}
+ [data-skin=floodlights] .scoreboard .card-title h2{font-size:16px;color:var(--ink)}
+}
+@container (max-width:200px){
+ [data-skin=floodlights] .scoreboard .side:first-child :is(img,.icon){margin-right:14px}
+ [data-skin=floodlights] .scoreboard .side:last-child :is(img,.icon){margin-left:14px}
+ [data-skin=floodlights] .scoreboard .side strong{font-size:13px}
+}
+@container (max-width:160px){
+ [data-skin=floodlights] .scoreboard .side strong{font-size:12px}
 }

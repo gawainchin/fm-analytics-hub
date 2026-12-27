@@ -49,7 +49,7 @@ async function run(){
   assert.equal(await page.locator('.thread').count(),3)
   assert.equal(await page.locator('.club img').evaluate(el=>el.naturalWidth>0),true)
   await checkWidth()
-  const looks=['fm','cm','pixel','annual']
+  const looks=['fm','cm','pixel','floodlights']
   const picker=page.locator('.top [data-skin-picker]:visible, .mobile-skin [data-skin-picker]:visible')
   async function applySkin(skin, target=picker) {
     await target.selectOption(skin)
@@ -72,7 +72,7 @@ async function run(){
   await page.setViewportSize({width:1366,height:900})
   await page.reload()
   await button('Review the evidence').waitFor()
-  assert.equal(await picker.inputValue(),'annual')
+  assert.equal(await picker.inputValue(),'floodlights')
   await applySkin('fm')
   await click('Pre-match briefing')
   await page.getByText('Across 3 recorded matches').waitFor()

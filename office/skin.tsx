@@ -4,7 +4,7 @@ export function SkinPicker(){
       <option value="fm">FM Classic</option>
       <option value="cm">Classic CM</option>
       <option value="pixel">Pixel</option>
-      <option value="annual">Football Annual</option>
+      <option value="floodlights">Floodlights</option>
     </select>
   </label>
 }

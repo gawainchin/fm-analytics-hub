@@ -1,9 +1,9 @@
 @font-face {font-family:Press;src:url(pixel.woff2) format("woff2");font-display:swap}
-@font-face {font-family:Annual;src:url(annual.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face {font-family:"Barlow Condensed";src:url(barlow-condensed.woff2) format("woff2");font-weight:700;font-display:swap}
 .skin-picker {display:flex;align-items:center;gap:9px;color:var(--quiet);font:600 14px Archivo,Arial,sans-serif}
 .skin-picker select {background:var(--soft);border:1px solid var(--line);color:var(--front);padding:6px 9px;min-height:38px;border-radius:5px;font-weight:660}
 .brand .mark {flex:none;width:34px;height:34px;color:var(--teal)}
-.annual-cover,.cm-summary {display:none}
+.cm-summary {display:none}
 @media(max-width:1020px){
  .mast nav {gap:17px}
  .mast .nav-text {display:none}
@@ -79,26 +79,71 @@
  [data-skin=pixel] .fixture p{padding-inline:4px;gap:4px}
  [data-skin=pixel] .tabs button{font-size:13px}
 }
-:root[data-skin=annual]{
- color-scheme:light;--back:#f9f3e3;--front:#142422;--copy:#2e3935;--quiet:#505c54;--line:#aba893;
- --teal:#a42a17;--soft:#eee6d2;--warm:#7c3d06
+
+/* Floodlights shares the Office scoreboard. The fixed pitch palette still
+   identifies successful passes, losses and differences in player density. */
+:root[data-skin=floodlights]{
+ --back:#101113;--front:#fcfaf2;--copy:#e2e2df;--quiet:#c1c2c7;--line:#3b3d41;
+ --teal:#ffca44;--warm:#ffd572;--soft:#1a1c1f;--on-amber:#191300;
+ --stadium:"DIN Condensed","Barlow Condensed","Arial Narrow",sans-serif;
+ --scoreboard:radial-gradient(circle,#2b2b29 .8px,transparent 1px) 0 0/5px 5px var(--back);
+ scrollbar-color:#67696b var(--back)
 }
-[data-skin=annual] :is(h1,h2,.intro,.reading p,.brand,.score strong){font-family:Annual,Georgia,serif}
-[data-skin=annual] .mast{border-bottom:4px solid var(--front)}
-[data-skin=annual] .brand{letter-spacing:-.04em}
-[data-skin=annual] .lead{padding-top:34px;column-gap:5%}
-[data-skin=annual] .story{padding-top:0}
-[data-skin=annual] .annual-cover{display:block;margin:12px 0 18px;aspect-ratio:2.05;background:url(vale.webp) center 11%/cover no-repeat}
-[data-skin=annual] h1{font-size:clamp(38px,4.2vw,61px);margin:14px 0;line-height:1}
-[data-skin=annual] .context{text-transform:uppercase;letter-spacing:.06em;font-size:13px;font-weight:790}
-[data-skin=annual] .intro{line-height:1.37}
-[data-skin=annual] .fixture{border-block:2px solid var(--front)}
-[data-skin=annual] :is(.skin-picker select,.office-preview,.cta,.conversation,.ask){border-radius:0}
-[data-skin=annual] :is(.cta,.compose form button){color:white;background:var(--teal)}
-[data-skin=annual] :is(.cta:hover,.compose form button:hover){background:#7b2519}
-[data-skin=annual] .text-link:hover{color:var(--front)}
-[data-skin=annual] :is(.conversation,.compose form){background:#fffbed;border-color:var(--line)}
-[data-skin=annual] .shell{--teal:#80edd5;--quiet:#c2d0e1}
-[data-skin=annual] .tabs{border-bottom:2px solid var(--front)}
-[data-skin=annual] #player{appearance:auto;background:none;padding-right:4px}
-[data-skin=annual] .trace pre{color:#ebf5ff}
+[data-skin=floodlights] .mast{background:#18191b;border-bottom:2px solid var(--teal)}
+[data-skin=floodlights] :is(.skin-picker select,.cta,.office-preview,.conversation,.ask,.compose form,.compose form button,.trace pre,.film video){border-radius:3px;border-color:var(--line)}
+[data-skin=floodlights] :is(.brand,.context,.score div,.plot-top strong,.conversation h2,.fixture-card div){
+ font-family:var(--stadium);text-transform:uppercase;letter-spacing:.045em;font-weight:700
+}
+[data-skin=floodlights] .brand{font-size:25px}
+[data-skin=floodlights] .context{font-size:18px}
+[data-skin=floodlights] .story h1{font-size:clamp(35px,4.4vw,61px);margin:14px 0 17px}
+[data-skin=floodlights] .story{padding-top:0}
+[data-skin=floodlights] .lead{padding-top:clamp(24px,3.4vw,52px)}
+[data-skin=floodlights] :is(.fixture,.fixture-card){background:var(--scoreboard);border:1px solid var(--line);border-radius:3px;padding:17px}
+[data-skin=floodlights] .fixture p{margin-bottom:13px}
+[data-skin=floodlights] .score{gap:6px}
+[data-skin=floodlights] .score div{flex-direction:column;gap:8px;text-align:center;font-size:19px;letter-spacing:.025em;line-height:1.08}
+[data-skin=floodlights] .score div img{order:-1;width:38px}
+[data-skin=floodlights] .score strong,[data-skin=floodlights] .fixture-card b{
+ font:700 54px/1 var(--stadium);letter-spacing:0;background:#0b0c0e;color:var(--teal);
+ border:1px solid #34353a;border-radius:3px;padding:11px 15px 5px;white-space:nowrap
+}
+[data-skin=floodlights] .score strong span{color:inherit;font:inherit;margin:0}
+[data-skin=floodlights] .fixture-card b{font-size:30px;min-width:44px;padding:7px 8px 2px;text-align:center}
+[data-skin=floodlights] .fixture-card div{font-size:20px}
+[data-skin=floodlights] .fixture-card p{margin-top:10px}
+[data-skin=floodlights] .tabs{background:#25282c;gap:0;justify-content:stretch;border:0;border-radius:3px}
+[data-skin=floodlights] .tabs button{flex:1;min-height:44px;padding:6px 2px;white-space:nowrap;font-size:clamp(14px,1.27vw,17px)}
+[data-skin=floodlights] .tabs button[aria-pressed=true]{color:var(--on-amber);background:var(--teal)}
+[data-skin=floodlights] .tabs button::after{display:none}
+[data-skin=floodlights] .plot-top strong{font-size:19px}
+[data-skin=floodlights] figcaption strong{font:700 24px/1.15 "DIN Alternate",Archivo,sans-serif;color:var(--teal);letter-spacing:0}
+[data-skin=floodlights] :is(.cta,.compose form button){color:var(--on-amber)}
+[data-skin=floodlights] :is(.cta,.compose form button):hover{background:#ffdb7d}
+[data-skin=floodlights] .office-preview:hover{border-color:var(--teal)}
+[data-skin=floodlights] .pass:not(.lost){border-color:#6cecd2}
+[data-skin=floodlights] .conversation{background:var(--soft)}
+[data-skin=floodlights] .conversation header{background:#25282c}
+[data-skin=floodlights] .conversation h2{font-size:21px}
+[data-skin=floodlights] .ask{background:#363123;color:var(--front);border-left:3px solid var(--teal)}
+[data-skin=floodlights] :is(.compose form,.trace pre,.shell){background:var(--back)}
+[data-skin=floodlights] :is(#suggest,#all-topics) button{border-radius:3px}
+[data-skin=floodlights] .compose form:focus-within{border-color:var(--teal)}
+@media(max-width:740px){
+ [data-skin=floodlights] .brand{font-size:19px}
+ [data-skin=floodlights] .fixture{padding:12px 8px}
+ [data-skin=floodlights] .fixture p{margin-bottom:10px}
+ [data-skin=floodlights] .score strong{font-size:43px;padding:9px 13px 4px}
+ [data-skin=floodlights] .score div{font-size:16px}
+ [data-skin=floodlights] .score div img{width:31px}
+ [data-skin=floodlights] .tabs button{font-size:14px}
+}
+@media(max-width:370px){
+ [data-skin=floodlights] .brand{font-size:16px}
+ [data-skin=floodlights] .fixture p{font-size:11.5px;gap:4px}
+ [data-skin=floodlights] .score strong{font-size:36px;padding-inline:9px}
+ [data-skin=floodlights] .score div{font-size:15px}
+ [data-skin=floodlights] .tabs button{font-size:12px}
+ [data-skin=floodlights] .fixture-card div{font-size:17px}
+ [data-skin=floodlights] .conversation h2{font-size:18px}
+}
